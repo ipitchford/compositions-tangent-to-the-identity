@@ -1,4 +1,6 @@
-# Replay receipt (release 0.1.0-candidate)
+# Replay receipt (release 0.1.0-candidate; reused for 0.1.1-candidate)
+
+Version 0.1.1-candidate changes documentation only: three pair counts in VERIFICATION.md, the DOI line of manuscript.tex (and so the rebuilt manuscript.pdf), README.md, AI_INDEX.md, SHA256SUMS and these release records. code/checks.py, code/figure.py, code/expected_output.txt and figures/figure1.pdf are byte-identical to 0.1.0-candidate (checked by hash at release), so the replay below applies to them unchanged and was not repeated.
 
 Fresh copy of the frozen candidate, run from `code/` (started 2026-12-11T13:12:36Z, ended 2026-12-11T13:26:18Z):
 

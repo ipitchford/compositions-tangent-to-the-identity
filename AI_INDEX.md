@@ -1,6 +1,8 @@
 # AI_INDEX
 
-Version 0.1.0-candidate. DOI [10.5281/zenodo.25091668](https://doi.org/10.5281/zenodo.25091668) (all versions 10.5281/zenodo.25091667). Files: [manuscript.pdf](manuscript.pdf) ([source](manuscript.tex)), [code/checks.py](code/checks.py) with recorded output [code/expected_output.txt](code/expected_output.txt), [VERIFICATION.md](VERIFICATION.md), [REVIEW.md](REVIEW.md), [REPLAY_RECEIPT.md](REPLAY_RECEIPT.md), [RESEARCH_GATES.json](RESEARCH_GATES.json), [LICENSE.md](LICENSE.md), [SHA256SUMS](SHA256SUMS).
+Version 0.1.1-candidate. DOI [10.5281/zenodo.25097947](https://doi.org/10.5281/zenodo.25097947) (all versions 10.5281/zenodo.25091667). Files: [manuscript.pdf](manuscript.pdf) ([source](manuscript.tex)), [code/checks.py](code/checks.py) with recorded output [code/expected_output.txt](code/expected_output.txt), [VERIFICATION.md](VERIFICATION.md), [REVIEW.md](REVIEW.md), [REPLAY_RECEIPT.md](REPLAY_RECEIPT.md), [RESEARCH_GATES.json](RESEARCH_GATES.json), [LICENSE.md](LICENSE.md), [SHA256SUMS](SHA256SUMS).
+
+Correction (0.1.1-candidate, 11 December 2026): [VERIFICATION.md](VERIFICATION.md) and the archive metadata now count 25 pairs (d,e) with d+e <= 9, e <= 5 and 34 pairs in all, every one with d >= 2; 0.1.0-candidate said 30 and 39, wrongly including d = 1. No claim, proof, code or recorded output changed ([README.md](README.md), "Correction"). 0.1.0-candidate (DOI 10.5281/zenodo.25091668) is archived unchanged.
 
 Machine-oriented summary. Numbers refer to the compiled `manuscript.pdf` (from `manuscript.aux`).
 

@@ -3,7 +3,11 @@
 Author: Anonymous. Dated 11 December 2026. Text CC0-1.0; code MIT (see `LICENSE.md`).
 AI-assisted; internally checked; not peer reviewed; not formalised.
 
-Version 0.1.0-candidate. DOI [10.5281/zenodo.25091668](https://doi.org/10.5281/zenodo.25091668) (all versions: [10.5281/zenodo.25091667](https://doi.org/10.5281/zenodo.25091667)). Repository: https://github.com/ipitchford/compositions-tangent-to-the-identity.
+Version 0.1.1-candidate. DOI [10.5281/zenodo.25097947](https://doi.org/10.5281/zenodo.25097947) (all versions: [10.5281/zenodo.25091667](https://doi.org/10.5281/zenodo.25091667)). Repository: https://github.com/ipitchford/compositions-tangent-to-the-identity.
+
+## Correction (version 0.1.1-candidate, 11 December 2026)
+
+Version 0.1.0-candidate ([10.5281/zenodo.25091668](https://doi.org/10.5281/zenodo.25091668), tag `v0.1.0-candidate`, archived unchanged) miscounted the pairs (d,e) checked for the Polydegree Ideal Conjecture: three rows of the table in `VERIFICATION.md` said 30 pairs with d+e <= 9 and e <= 5, and 39 pairs in all, and `CITATION.cff`, `.zenodo.json` and the Zenodo description said 39 pairs. Those counts included the pairs with d = 1, which the conjecture does not cover: PIC(d,e) is stated and proved (Theorem 12) for d >= 2, and `code/checks.py` checks only pairs with d >= 2. The correct counts are 25 pairs with d+e <= 9 and e <= 5, and 34 pairs in all with the nine larger pairs; `code/expected_output.txt` has exactly 34 `PIC` lines, 25 of them with d+e <= 9 and e <= 5. Version 0.1.1-candidate corrects those counts. The mathematics of the paper, the code, the recorded output and the conclusions are unchanged; the manuscript differs from the earlier version only in its DOI line.
 
 ## What this release contains
 

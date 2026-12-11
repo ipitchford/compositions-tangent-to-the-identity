@@ -21,9 +21,9 @@ Each line of `code/expected_output.txt` records one exact computation. Ideals ar
 | Check | Instances | Result |
 |---|---|---|
 | Inverse coefficients by direct series inversion = LPS multinomial formula | every (d,e) below | equal |
-| Sign identity a_{d,e} = (-1)^e det Jacobian (symbolic) | all (d,e) with d+e <= 9, e <= 5 (30 pairs) | holds |
-| PIC clause 1: rad(I_e) maximal | 30 pairs above + (2,6),(3,6),(4,6),(2,7),(5,5),(6,4),(7,3),(8,2),(9,1) | holds |
-| PIC clause 2 and count: V(I_{e-1}) with g_M = 1 has length = reduced length = binom(M,e); a_{d,e} and x_e units there | same 39 pairs (largest: 126 points) | holds |
+| Sign identity a_{d,e} = (-1)^e det Jacobian (symbolic) | all (d,e) with d+e <= 9, e <= 5 (25 pairs) | holds |
+| PIC clause 1: rad(I_e) maximal | 25 pairs above + (2,6),(3,6),(4,6),(2,7),(5,5),(6,4),(7,3),(8,2),(9,1) | holds |
+| PIC clause 2 and count: V(I_{e-1}) with g_M = 1 has length = reduced length = binom(M,e); a_{d,e} and x_e units there | same 34 pairs (largest: 126 points) | holds |
 | Composition counts N!/prod m_i!, only-zero common zero | 9 degree patterns, 2 and 3 factors | holds |
 | Labelled multiplicity counts N! | 4 exponent patterns | holds |
 | Factorial-moment counts M!/(d-1)! | 5 parameter sets (a = 1, 2, 3) | holds |

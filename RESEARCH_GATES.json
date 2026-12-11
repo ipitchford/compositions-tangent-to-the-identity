@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0",
- "provenance": "Compiled 11 December 2026 for 0.1.0-candidate from the source checks made during revision (primary sources read: Lewis-Perry-Straub arXiv:1809.09681v1, Erman-Smith-Varilly-Alvarado arXiv:0908.2609v2, the liqsweep preprint Hexagon 2611.01318v1, the web draft of Sturmfels's CBMS notes), the Evidence Press feed, the bibliography in manuscript.tex, REVIEW.md and the paper. It records scrutiny performed, not historical priority.",
+ "provenance": "Compiled 11 December 2026 for 0.1.0-candidate from the source checks made during revision (primary sources read: Lewis-Perry-Straub arXiv:1809.09681v1, Erman-Smith-Varilly-Alvarado arXiv:0908.2609v2, the liqsweep preprint Hexagon 2611.01318v1, the web draft of Sturmfels's CBMS notes), the Evidence Press feed, the bibliography in manuscript.tex, REVIEW.md and the paper. It records scrutiny performed, not historical priority. Version 0.1.1-candidate (11 December 2026) corrects three pair counts in VERIFICATION.md and the archive metadata (25 and 34 pairs (d,e), all with d >= 2, not 30 and 39); no claim, proof, code or recorded output changed.",
  "contributionMap": [
   {
    "claim": "Rank theorem: vanishing initial coefficient rows of a non-identity composite have independent differentials in factor coefficients and in distinct roots; contact bound",
