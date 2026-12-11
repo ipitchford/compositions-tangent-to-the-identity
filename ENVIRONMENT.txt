@@ -1,0 +1,6 @@
+Environment
+Checks: Python 3 with SymPy, and Singular 4.x on PATH (or SINGULAR=/path/to/Singular); primdec.lib from the Singular distribution.
+Figure: matplotlib and mpmath.
+Release replay: CPython 3.14.7, SymPy 1.14.0, Singular 4.4.1, macOS arm64, one core.
+CI: ubuntu-latest, CPython 3.12, SymPy 1.14.0, Singular from the Ubuntu archive, --quick subset only.
+Outputs are exact integers and flags and are compared exactly; the final elapsed-time line is excluded. Not a locked container.

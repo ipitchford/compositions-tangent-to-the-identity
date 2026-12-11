@@ -1,0 +1,46 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Install SymPy and Singular
+        run: |
+          python -m pip install sympy==1.14.0
+          sudo apt-get update
+          sudo apt-get install -y singular
+          Singular --version | head -1
+      - name: Quick checks (lines compared exactly with expected_output.txt; elapsed line excluded)
+        working-directory: code
+        run: |
+          set -o pipefail
+          python -B checks.py --quick | tee /tmp/quick.txt
+          python -B - /tmp/quick.txt expected_output.txt <<'EOF'
+          import sys
+          got = open(sys.argv[1]).read().splitlines()
+          exp = open(sys.argv[2]).read().splitlines()
+          if not got or not got[-1].startswith("elapsed "):
+              sys.exit("missing final elapsed line")
+          got = got[:-1]
+          it = iter(exp)
+          missing = [l for l in got if not any(l == e for e in it)]
+          if missing or len(got) != 54:
+              sys.exit("quick output differs from expected_output.txt: %d lines, unmatched %r" % (len(got), missing[:3]))
+          print("PASS: %d quick lines match expected_output.txt in order" % len(got))
+          EOF

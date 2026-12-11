@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm]{geometry}
+\usepackage[colorlinks,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=teal!60!black]{hyperref}
+\hypersetup{pdftitle={Independent coefficient conditions for compositions tangent to the identity},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\rad}{\operatorname{rad}}\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Independent coefficient conditions for compositions\\[2pt] tangent to the identity}\\[8pt]
+{\large The Polydegree Ideal Conjecture and the double-pole case of a Laurent constant-term conjecture}\\[12pt]
+Anonymous\\[2pt]
+{\small Research manuscript, 11 December 2026. AI-assisted; internally checked; not peer reviewed; not formalised.}
+\par{\small DOI \url{https://doi.org/10.5281/zenodo.25091668}}
+\end{center}
+
+\begin{abstract}
+Compose finitely many complex polynomials, each fixing $0$ with derivative $1$, and expand the composite as $z+c_1z^2+c_2z^3+\cdots$. We prove that whenever the composite is not the identity and its first $k$ coefficients $c_1,\dots,c_k$ vanish, these $k$ coefficients have linearly independent differentials in the coefficients of the factors. The same holds when only the distinct roots of each factor are allowed to move, with their multiplicities fixed, and for factors $z\prod_j(1+x_jz)^{t_j}$ with integer exponents of either sign. Consequently the special fibres of the coefficient map are reduced and their points can be counted exactly. Two consequences answer published conjectures. First, both clauses of the Polydegree Ideal Conjecture of Lewis, Perry and Straub hold for every $d\ge2$ and $e\ge1$: the determinant in their criterion is nonzero at \emph{every} nonzero point of the shorter zero set, and that zero set meets each level of the next coefficient in exactly $\binom{d+e-1}{e}$ simple points. Second, for Laurent polynomials whose extreme exponents are $-2$ and $D-2$ with extreme coefficients one, the first $D$ constant terms of the powers generate the unit ideal, which is Conjecture 1 of Erman, Smith and V\'arilly-Alvarado in the case of a double pole; the first $D-1$ constant terms cut out exactly $2^{D-1}-D$ reduced points, whose filtered Hilbert series and rotation action we compute. A further application gives sharp gap theorems for factorial moments of $(X_1\cdots X_m)^a\sum_i\mu_iX_i$. The method is a quadratic-differential argument in the tradition of Thurston and Epstein, adapted to the factor parameters.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.}
+A complex polynomial $f(z)=z+a_1z^2+\cdots+a_mz^{m+1}$ is \emph{tangent to the identity} at $0$. Composing several such polynomials gives another, $F=f_s\circ\cdots\circ f_1=z+c_1z^2+c_2z^3+\cdots$, whose coefficients $c_k$ are polynomials in the coefficients of the factors. How long can the initial run of zero coefficients be, unless every factor is the identity? And when a run of zeros does occur, are the equations $c_1=\cdots=c_k=0$ \emph{independent} there, in the sense that their differentials are linearly independent? The first question is about a set; the second is about the scheme structure of that set, which is what decides whether a degree count with multiplicity actually counts distinct solutions.
+
+\paragraph{Where it comes from.}
+The question arises in the study of the group of polynomial automorphisms of the complex plane. Every such automorphism factors into affine and triangular maps; the degrees of the triangular factors form its \emph{polydegree}, and a basic open problem is to describe the Zariski closure of the set of automorphisms of a given polydegree \cite{LPS,Fur}. Furter \cite{Fur} showed that for length two this closure is governed by a \emph{rigidity} statement about compositions of two polynomials tangent to the identity, and proved it in small cases. Lewis, Perry and Straub \cite{LPS} reformulated the problem as an ideal-membership question, the \emph{Polydegree Ideal Conjecture} $\mathrm{PIC}(d,e)$ recalled in Section~\ref{sec:pic}, and showed that it implies the containment $\mathcal G_{(d+e)}\subseteq\overline{\mathcal G_{(d,e+1)}}$. The conjecture has two clauses: a radical is maximal (a rigidity statement), and a certain determinant is not in a smaller radical (a transversality statement). Edo and van den Essen \cite{EvdE} linked rigidity to their Strong Factorial Conjecture on moments of polynomials. In a separate line, Duistermaat and van der Kallen \cite{DvK} proved that a Laurent polynomial that is not a polynomial in $z$ or in $z^{-1}$ has some power with nonzero constant term, and Sturmfels \cite{Stu} and Erman, Smith and V\'arilly-Alvarado \cite{ESV} asked for an effective version: how many consecutive powers can have zero constant term?
+
+\paragraph{What was known.}
+Furter proved rigidity in small cases \cite{Fur}; Lewis, Perry and Straub proved the containment $\mathcal G_{(d+e)}\subseteq\overline{\mathcal G_{(d,e+1)}}$ for $e=3$, $d<50$; $e=4$, $d<20$; and $e=5$, $d\le12$ \cite{LPS}. A preprint by liqsweep, posted in November 2026 \cite{Liq}, proves Furter's rigidity conjecture $R(m,n)$ for all $m,n$, by splitting a degenerate fixed point into attracting fixed points and counting critical values. It deduces that the two-factor coefficient map is finite and flat of degree $\binom{m+n}{m}$, that its generic fibre is reduced, the length-two closure description of Furter (and hence the containments implied by $\mathrm{PIC}$), and the Strong Factorial Conjecture for $X_1\cdots X_m\sum_i\mu_iX_i$. Several Evidence Press releases \cite{EPsmooth,EPe3,EPe4,EPstruct,EPquart,EPr3,EPborder} identified the Lewis--Perry--Straub determinant with a Jacobian, settled the columns $e=3$ and $e=4$ of the containment for all $d$ by certified computation, proved $R(3,n)$ for $n\le299$, and reduced the second clause of $\mathrm{PIC}$ to transversality statements; each left the general conjecture open. For the Laurent problem, Erman, Smith and V\'arilly-Alvarado proved that \emph{if} their Conjecture~1 holds, the relevant ideal has degree equal to an Eulerian number \cite{ESV}; Conjecture~1 itself was open.
+
+\paragraph{What this paper adds.}
+\begin{enumerate}
+\item \emph{Transversality in the factor parameters} (Theorem~\ref{th:rank}, Corollary~\ref{cor:poly}). At every non-identity tuple, every vanishing initial block of coefficients of the composite has independent differentials, even when only the distinct roots of the factors move. This gives an independent proof of rigidity, and much more: the special fibres are reduced.
+\item \emph{Exact counts} (Theorem~\ref{th:count}). Prescribing the first $N-1$ coefficients to be zero and the $N$th to be a nonzero constant, where $N$ is the number of free coefficients, gives exactly $N!/\prod_im_i!$ distinct simple solutions, with a version for prescribed root multiplicities and an exact description of the rotation action.
+\item \emph{Both clauses of the Polydegree Ideal Conjecture} for all $d\ge2,e\ge1$ (Theorem~\ref{th:pic}), with the determinant nonzero at every nonzero point of the shorter zero set and an exact count of its points. As a consequence, a theorem of Lewis, Perry and Straub on closures of subgroups generated by root subgroups becomes unconditional (Corollary~\ref{cor:root}).
+\item \emph{Factorial moments} (Theorem~\ref{th:mom}): sharp gap and counting theorems for moments of $(X_1\cdots X_m)^a\sum_i\mu_iX_i$, for every positive integer $a$.
+\item \emph{The double pole} (Theorems~\ref{th:double}--\ref{th:hil}): Conjecture~1 of \cite{ESV} when one extreme exponent is $\pm2$, reducedness of the solution set, a count with prescribed multiplicities, and the filtered Hilbert series and rotation action of the solution set.
+\end{enumerate}
+The analytic method, a contraction property of push-forwards of quadratic differentials, is Thurston's, in the form used by Epstein for transversality in holomorphic dynamics \cite{Eps,BE,BBCE}. What is specific here is the parameter space: the variations available inside each factor, the transport of a dependence through the stages of a composition, and a short global trace calculation that identifies the push-forward exactly. We do not claim historical priority for any ingredient, and we make no claim relative to unpublished work. The earlier Evidence Press releases on this conjecture remain correct as published; Section~\ref{sec:prior} states which of their open targets the present results settle.
+
+\paragraph{How to read the paper.}
+Section~\ref{sec:idea} explains the idea of the proof with a small example. Sections~\ref{sec:qd}--\ref{sec:rank} prove the rank theorem. Section~\ref{sec:count} turns rank into counts. Section~\ref{sec:pic} proves the Polydegree Ideal Conjecture; a reader interested only in that can read Sections~\ref{sec:idea}--\ref{sec:pic}. Section~\ref{sec:mom} treats factorial moments. Section~\ref{sec:laurent} treats the Laurent double pole and is independent of Sections~\ref{sec:pic}--\ref{sec:mom}. Section~\ref{sec:prior} compares with prior work and Section~\ref{sec:limits} records scope, limits and checks. Table~\ref{tab:claims} lists the claims and Table~\ref{tab:notation} the notation.
+
+\begin{table}[t]\small
+\centering
+\caption{Claims, where they are proved, and how they were checked. ``Exact'' checks are Gr\"obner-basis computations over $\Q$ in the accompanying code; they test finite instances and are not used in any proof.}\label{tab:claims}
+\begin{tabular}{>{\raggedright}p{0.36\linewidth}>{\raggedright}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}}
+\toprule
+Claim & Proof & Independent finite checks\\
+\midrule
+Rank of vanishing coefficient rows; contact bound $r\le\sum m_i$ & Thm~\ref{th:rank}, Cor~\ref{cor:poly} & Exact: rigidity, counts and reducedness for nine degree patterns (two and three factors)\\
+Counts $N!/\prod m_i!$ and $N!$ (labelled multiplicities) & Thm~\ref{th:count} & Exact: same nine patterns; four multiplicity patterns\\
+Rotation action on the fibre & Cor~\ref{cor:rot} & Not separately checked\\
+$\mathrm{PIC}(d,e)$, both clauses; determinant nonzero at every nonzero point; $\binom{d+e-1}{e}$ simple points & Thm~\ref{th:pic} & Exact: all $(d,e)$ with $d+e\le9$, $e\le5$, plus nine larger pairs up to $\binom{M}{e}=126$ points; LPS sign identity for $d+e\le9$, $e\le5$\\
+Closures of root-subgroup groups & Cor~\ref{cor:root} & Consequence of Thm~\ref{th:pic} and \cite[Thm~5]{LPS}\\
+Factorial moments: gap and $M!/(d-1)!$ points & Thm~\ref{th:mom}, Cor~\ref{cor:fac} & Exact: five parameter sets\\
+Period-two rank theorem & Thm~\ref{th:period} & Through its corollaries below\\
+Double pole: unit ideal, $2^{D-1}-D$ reduced points & Thm~\ref{th:double} & Exact: $D=3,\dots,7$\\
+Labelled count $N!(2^{N-1}-s)$ & Thm~\ref{th:lbl} & Exact: seven exponent patterns\\
+Filtered Hilbert series, rotation fixed points, cyclic set & Thm~\ref{th:hil} & Exact: Hilbert series $D=4,\dots,7$; combinatorial fixed points $D\le10$\\
+Literal shorter endpoint fails & Remark~\ref{rem:endpoint} & Exact symbolic computation\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]\small
+\centering
+\caption{Notation.}\label{tab:notation}
+\begin{tabular}{>{\raggedright}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+stage, $f$ & a function $f(z)=z\prod_{j=1}^m(1+x_jz)^{t_j}$, $t_j\in\Z\setminus\{0\}$; tangent to the identity at $0$\\
+slots $x_j$, exponents $t_j$ & the parameters of a stage; \emph{reduced} if the $x_j$ are distinct and nonzero; $m=m(f)$ is the number of slots\\
+$F$ & a composite $f_s\circ\cdots\circ f_1$ of stages\\
+$c_k(F)$ & the coefficient row $[z^{k+1}](F-z)$; $[z^n]$ extracts the coefficient of $z^n$\\
+$r(F)$ & contact index: $\ord_0(F-z)-1$, the index of the first nonzero row\\
+$\mathcal L$ & Laurent polynomials in $z^{-1}$ supported in degrees $\le-3$ (finite principal parts)\\
+$\langle q,v\rangle$ & residue pairing $\Res_0\big(q(z)v(z)\dd z\big)$ of a quadratic differential $q\dd z^2$ and a vector field $v\,\partial_z$\\
+$T_f$ & truncated transport $\mathcal L\to\mathcal L$, Definition~\ref{def:transport}\\
+$f_*$ & push-forward (trace) of a quadratic differential, \eqref{eq:push}\\
+$B_f$, $D_f$ & $B_f=\prod_j(1+x_jz)$ and critical numerator $D_f=B_f\,zf'/f$\\
+$g_{n,e}$, $a_{d,e}$ & inverse coefficients and the LPS determinant (Section~\ref{sec:pic}); $M=d+e-1$\\
+$I_k$ & the ideal $(g_{d,e},\dots,g_{d+k-1,e})$ in $\Q[x_1,\dots,x_e]$\\
+$\mathsf M_j$ & constant term of the $j$th power of a Laurent polynomial (Section~\ref{sec:laurent})\\
+weights & $x_j$ and $a_j$ have weight $j$ in Sections~\ref{sec:count}--\ref{sec:pic}; $c_k$, $g_{n,e}$ are weighted homogeneous of degrees $k$, $n$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The idea, and a small example}\label{sec:idea}
+This section explains why the problem is about special fibres and outlines the proof; nothing here is used later.
+
+\paragraph{Why counting with multiplicity is not enough.}
+Liqsweep's theorem \cite{Liq} implies that the coefficient map of two factors is finite and flat, so every fibre has the same length, and generic fibres are reduced. But the fibres that matter in \cite{LPS} lie over a special line, the axis where all but the last coefficient vanish, and a finite flat map can ramify over an entire special line: $(x,y)\mapsto(x^2,y^2)$ is finite, flat and generically unramified, yet every point over $(0,u)$ is a double point. So reducedness on the axis needs a separate argument.
+
+\paragraph{An example.}
+Take the inverse series of $z(1+x_1z+x_2z^2)$, namely $z+\sum_{n\ge1}g_{n,2}z^{n+1}$; here $g_{2,2}=2x_1^2-x_2$ and $g_{3,2}=5x_1x_2-5x_1^3$. On the curve $g_{2,2}=0$ the next coefficient is $g_{3,2}=5x_1^3$ and the Jacobian determinant of $(g_{2,2},g_{3,2})$ is $15x_1^2$. So $g_{2,2}=0$, $g_{3,2}=1$ has three simple solutions, and the determinant is nonzero at every nonzero point of $g_{2,2}=0$. This is the case $d=e=2$ of Theorem~\ref{th:pic}. In general there is no such elimination; the proof replaces it with a rank argument.
+
+\paragraph{The proof in four steps.} (Figure~\ref{fig:scheme}.)
+\begin{enumerate}
+\item A linear relation $\sum_jb_j\,\mathrm dc_j=0$ among the rows is encoded by the quadratic differential $q_0=\sum_jb_jz^{-j-2}\dd z^2$, which pairs to zero with every first variation of $F$ (Lemma~\ref{lem:ann}).
+\item Transporting $q_0$ through the stages gives differentials $q_0,q_1,\dots,q_s=q_0$; each $q_{i-1}$ is orthogonal to all variations of the $i$th stage, which forces it to vanish at the critical points of that stage (equation~\eqref{eq:div}).
+\item That vanishing makes the global push-forward of $q_{i-1}$ under the $i$th stage equal to the transported principal part $q_i$ (Lemma~\ref{lem:trace}). Hence $q_0$ is invariant: $F_*q_0=q_0$.
+\item Push-forward never increases total mass $\int|q|$, and strictly decreases it when $F$ has degree at least two; the near-identity contact at $0$ makes the mass bookkeeping exact up to an error that tends to zero. This contradiction (Lemma~\ref{lem:mass}) shows that no relation exists.
+\end{enumerate}
+Rank then gives reducedness, and weighted homogeneity gives counts.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm,box/.style={draw,rounded corners,align=center,font=\small,inner sep=4pt,text width=3.1cm}]
+\node[box](a){relation among $\mathrm dc_1,\dots,\mathrm dc_k$};
+\node[box,right=of a](b){principal part $q_0$ pairing to $0$ with all variations};
+\node[box,right=of b](c){transports $q_0\to q_1\to\cdots\to q_s=q_0$};
+\node[box,below=of c](d){each $q_{i-1}$ vanishes at critical points of $f_i$};
+\node[box,left=of d](e){exact push-forward: $F_*q_0=q_0$};
+\node[box,left=of e](f){mass strictly drops: contradiction};
+\draw[-{Stealth}](a)--(b);\draw[-{Stealth}](b)--(c);\draw[-{Stealth}](c)--(d);\draw[-{Stealth}](d)--(e);\draw[-{Stealth}](e)--(f);
+\end{tikzpicture}
+\caption{Structure of the proof of the rank theorem (Theorem~\ref{th:rank}).}\label{fig:scheme}
+\end{figure}
+
+\section{Quadratic differentials and transport}\label{sec:qd}
+This section sets up the residue pairing and the transport of principal parts through a stage, and shows that a relation among coefficient rows produces a cycle of transported principal parts with a divisibility property. Throughout, a \emph{stage} is
+\begin{equation}\label{eq:stage}
+ f(z)=z\prod_{j=1}^m(1+x_jz)^{t_j},\qquad t_j\in\Z\setminus\{0\},
+\end{equation}
+regarded both as a rational function on the Riemann sphere and as a germ at $0$ with $f(0)=0$, $f'(0)=1$. When $m=0$ the stage is the identity. The stage is \emph{reduced} if $x_1,\dots,x_m$ are distinct and nonzero. Every polynomial $z(1+a_1z+\cdots+a_nz^n)$ is a reduced stage with positive exponents (the $-1/x_j$ are its distinct nonzero roots, the $t_j$ their multiplicities). All coefficients $c_k$ of a composite are polynomials in the slots, because each stage is a power series in $z$ with polynomial coefficients.
+
+\begin{definition}\label{def:transport}
+For a germ $\phi(z)=z+O(z^2)$ (or more generally with $\phi'(0)\ne0$) and $q\in\mathcal L$, let $T_\phi q$ be the part in degrees $\le-3$ of the Laurent series $(q\circ\phi^{-1})\,\big((\phi^{-1})'\big)^2$, where $\phi^{-1}$ is the inverse germ. Thus $T_\phi q\dd z^2$ is the truncated image of $q\dd z^2$ under the change of coordinate $w=\phi(z)$.
+\end{definition}
+
+Terms of degree $\ge-2$ stay in degrees $\ge-2$ under any change of coordinate fixing $0$ (since $\psi(z)^{-2}\psi'(z)^2$ has a pole of order at most two), so discarding them commutes with further transport: $T_{\psi\circ\phi}=T_\psi T_\phi$ on $\mathcal L$. Transport preserves the most singular term up to the factor $\phi'(0)^{a-2}$ for a pole of order $a$. If $\phi=z+O(z^{n+1})$ and $q\in\mathcal L$ has pole order $a\le n+1$, then $T_\phi q=q$, because $(\phi^{-1}(w))^{-b}((\phi^{-1})'(w))^2=w^{-b}+O(w^{n-b})$ and $n-b\ge-1$ for $b\le a$.
+
+\paragraph{Variations.} A first variation of a stage is $\dot f=\frac{\mathrm d}{\mathrm d\tau}f_\tau|_{\tau=0}$ along a holomorphic path of slot values. Since $\dot f/f=\sum_jt_j\dot x_jz/(1+x_jz)$ and $f/f'=zB_f/D_f$, where
+\begin{equation}\label{eq:D}
+ B_f=\prod_{j=1}^m(1+x_jz),\qquad D_f=B_f\,\frac{zf'}{f}=B_f\Big(1+\sum_j\frac{t_jx_jz}{1+x_jz}\Big),
+\end{equation}
+we get
+\begin{equation}\label{eq:var}
+ \frac{\dot f}{f'}=\frac{z^2}{D_f}\sum_{j=1}^m t_j\dot x_j\frac{B_f}{1+x_jz}.
+\end{equation}
+Here $D_f$ is a polynomial with $D_f(0)=1$ and $\deg D_f\le m$; its coefficient of $z^m$ is $(1+\sum_jt_j)\prod_jx_j$. At a slot $-1/x_j$ of a reduced stage, $zf'/f$ has a simple pole with residue $-t_j/x_j\ne0$ and $B_f$ a simple zero, so $D_f(-1/x_j)\ne0$; at any other point $D_f$ vanishes exactly where $f'$ does, to the same order. For a reduced stage with all $t_j\ne0$, evaluating the polynomials $t_jB_f/(1+x_jz)$ at the points $-1/x_\ell$ shows that they are linearly independent, so
+\begin{equation}\label{eq:span}
+ \Big\{\frac{\dot f}{f'}\Big\}=\Big\{\frac{z^2P(z)}{D_f(z)}:\ \deg P<m\Big\}.
+\end{equation}
+
+\begin{lemma}[Annihilating a jet]\label{lem:ann}
+Let $f_1,\dots,f_s$ be reduced stages with $m_i$ slots, $F=f_s\circ\cdots\circ f_1=z+O(z^{k+2})$ with $k\ge1$, and suppose $\mathrm dc_1,\dots,\mathrm dc_k$ (in all slots) are linearly dependent. Then there are nonzero $q_0,\dots,q_s=q_0$ in $\mathcal L$, each of pole order $a\le k+2$, with
+\begin{equation}\label{eq:div}
+ q_i=T_{f_i}q_{i-1},\qquad q_{i-1}=D_{f_i}h_i,\qquad h_i\in\mathcal L\ \text{supported in degrees}\le-m_i-3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\sum_{j=1}^kb_j\,\mathrm dc_j=0$ with $b\ne0$ and put $q_0=\sum_jb_jz^{-j-2}$. For any variation, $\dot F=\sum_j\dot c_jz^{j+1}=O(z^2)$ and $F'=1+O(z^{k+1})$, so $\dot F/F'\equiv\dot F$ modulo $z^{k+3}$ and $\langle q_0,\dot F/F'\rangle=\sum_jb_j\dot c_j=0$. Vary only stage $i$, and let $H=f_{i-1}\circ\cdots\circ f_1$ and $G=f_s\circ\cdots\circ f_{i+1}$. The chain rule gives $\dot F/F'=(\dot f_i/f_i')\circ H\,/H'$. Changing variable $w=H(z)$ in the residue,
+\begin{align*}
+ 0&=\Res_0\Big(q_0(z)\,\frac{(\dot f_i/f_i')(H(z))}{H'(z)}\dd z\Big)\\
+  &=\Res_0\Big(q_0(H^{-1}(w))\,\big((H^{-1})'(w)\big)^2\,\frac{\dot f_i}{f_i'}(w)\dd w\Big)
+  =\big\langle T_Hq_0,\ \dot f_i/f_i'\big\rangle ,
+\end{align*}
+where the last step uses $\dot f_i/f_i'=O(w^2)$, so terms of degree $\ge-2$ do not contribute. Put $q_{i-1}=T_Hq_0$. Then $q_i=T_{f_i}q_{i-1}$ by the composition rule, all $q_i$ are nonzero with the same leading term as $q_0$, and $q_s=T_Fq_0=q_0$ because $F=z+O(z^{k+2})$ and $a\le k+2$.
+
+By \eqref{eq:span}, $\langle q_{i-1},z^2P/D_{f_i}\rangle=0$ for all $\deg P<m_i$; that is, the Laurent series $q_{i-1}/D_{f_i}$ (with $1/D_{f_i}$ a power series) has zero coefficients in degrees $-3,\dots,-m_i-2$. Let $h_i$ be its part in degrees $\le-m_i-3$ and $\rho$ its part in degrees $\ge-2$. Then $q_{i-1}=D_{f_i}h_i+D_{f_i}\rho$, where $D_{f_i}h_i$ lies in degrees $\le-3$ (as $\deg D_{f_i}\le m_i$) and $D_{f_i}\rho$ in degrees $\ge-2$. Since $q_{i-1}\in\mathcal L$, comparing parts gives $q_{i-1}=D_{f_i}h_i$.
+\end{proof}
+
+\section{The push-forward of a vanishing differential}\label{sec:trace}
+This section shows that the divisibility \eqref{eq:div} makes the global push-forward under a stage equal to the transported principal part, and proves a mass inequality that rules out invariant differentials. For a nonconstant rational map $\phi$ and a rational quadratic differential $q\dd z^2$, the push-forward is
+\begin{equation}\label{eq:push}
+ (\phi_*q)(w)=\sum_{\phi(z)=w}\frac{q(z)}{\phi'(z)^2},
+\end{equation}
+summed over the preimages of a non-critical value $w$; it extends to a rational quadratic differential, and $(\psi\circ\phi)_*=\psi_*\phi_*$.
+
+\paragraph{Local push-forwards.} Near a point of local degree $b$ choose coordinates with $\phi(u)=u^b=v$. The push-forward of $u^n\dd u^2$ is $b^{-2}\sum_{\zeta^b=1}(\zeta u)^{n-2b+2}\dd v^2$, which vanishes unless $b\mid n+2$, and equals $b^{-1}v^{(n+2)/b-2}\dd v^2$ when $b\mid n+2$. Hence a differential vanishing to order $n\ge b-1$ pushes forward to a holomorphic one, and one with at most a simple pole ($n\ge-1$) pushes forward to one with at most a simple pole.
+
+\begin{lemma}[Exact push-forward]\label{lem:trace}
+Let $f$ be a reduced stage \eqref{eq:stage} and $q=D_fh$ with $h\in\mathcal L$ supported in degrees $\le-m-3$. Then $f_*q=T_fq$, an element of $\mathcal L$.
+\end{lemma}
+\begin{proof}
+Since $\deg D_f\le m$, $q\in\mathcal L$; in particular $q$ is holomorphic on $\C^*$, and at $\infty$, in the coordinate $\zeta=1/z$, $q\dd z^2=q(1/\zeta)\zeta^{-4}\dd\zeta^2$ has at most a simple pole. We list the possible poles of $S=f_*q$.
+
+At a critical point $p\ne0$ of $f$ that is neither a slot nor $\infty$, of local degree $b$, $D_f$ vanishes to order $b-1$, so $q$ does; the contribution to $S$ near $f(p)$ is holomorphic. Non-critical points contribute holomorphically.
+At a slot with $t_j>0$, $f$ has a zero of order $t_j$ and $q$ is holomorphic, so the contribution near $w=0$ has at most a simple pole. At a slot with $t_j<0$, $f$ has a pole and $q$ is holomorphic, so the contribution near $w=\infty$ has at most a simple pole in the coordinate $1/w$.
+At $z=\infty$ put $\sigma=1+\sum_jt_j$. If $\sigma>0$ then $f(\infty)=\infty$; if $\sigma<0$ then $f(\infty)=0$; in both cases $q$ has at most a simple pole at $\infty$, so the contribution has at most a simple pole at $f(\infty)$. If $\sigma=0$ then $f(\infty)=c$ is finite and nonzero, and $\infty$ may be a critical point. Let $b\ge1$ be the local degree there, so that $f=c(1+\alpha\zeta^b+O(\zeta^{b+1}))$ with $\alpha\ne0$ in $\zeta=1/z$. Then $zf'/f=-\zeta\,\frac{\mathrm d}{\mathrm d\zeta}\log f=-b\alpha\zeta^b+O(\zeta^{b+1})$, so $\deg D_f=m-b$ exactly, $q=D_fh$ lies in degrees $\le-b-3$, and $q\dd z^2=q(1/\zeta)\zeta^{-4}\dd\zeta^2$ vanishes to order at least $b-1$ at $\zeta=0$. By the local rule the contribution near $c$ is holomorphic.
+Finally, the branch of $f^{-1}$ through $0$ contributes $(q\circ f^{-1})((f^{-1})')^2$, whose part in degrees $\le-3$ is $T_fq$.
+
+So $S$ is a rational function on $\C$ with no pole except at $0$, and a simple pole at most at $\infty$ in the coordinate $1/w$, which means $S(w)=O(w^{-3})$ as $w\to\infty$. A rational function with poles only at $0$ is a Laurent polynomial in $w$; the growth condition forces $S\in\mathcal L$. Its part in degrees $\le-3$ near $0$ comes only from the branch through $0$, because the other contributions there have at most simple poles. Hence $S=T_fq$.
+\end{proof}
+
+\begin{lemma}[Mass]\label{lem:mass}
+Let $F$ be a rational map with $F(z)=z+O(z^{n+1})$ at $0$, $n\ge1$, and let $Q\in\mathcal L$ be nonzero with pole order $a\le n+1$. If $F_*Q=Q$, then $F$ has degree one.
+\end{lemma}
+\begin{proof}
+Suppose $\deg F\ge2$. Use area measure $\dd A$ on $\C$. Since $Q=O(z^{-3})$ at $\infty$ and $Q$ has its only finite pole at $0$, $\int_{|w|>\epsilon}|Q|\dd A<\infty$ for every $\epsilon>0$. The change of variables formula, applied on a countable partition of the complement of the critical values into pieces where all branches of $F^{-1}$ are defined, gives for every Borel set $E$
+\begin{equation}\label{eq:cov}
+ \int_E\sum_{F(z)=w}\frac{|Q(z)|}{|F'(z)|^2}\dd A(w)=\int_{F^{-1}(E)}|Q(z)|\dd A(z).
+\end{equation}
+
+\emph{A fixed deficit.} Because $0$ is a simple zero of $F$ and $\deg F\ge2$, $F$ has a preimage $p\ne0$ of $0$ on the sphere. Choose a small open disk $U$, at positive distance from $0$, on which the inverse branch $\beta_0$ through $0$ and an inverse branch $\beta_1$ with $\beta_1(w)\to p$ as $w\to0$ along a ray are both defined; this is possible on a small sector at $0$ avoiding critical values. The terms $\tau_\ell(w)=Q(\beta_\ell(w))\beta_\ell'(w)^2$ are holomorphic on that sector, and $|\tau_0|\asymp|w|^{-a}$ with $a\ge3$, while $\tau_1=O(|w|^{1/b-2})$ (a crude bound that suffices) for the local degree $b$ of $F$ at $p$ (at a finite $p\ne0$, $Q$ is holomorphic; at $p=\infty$, $Q\dd z^2$ has at most a simple pole in the coordinate $1/z$). So $\tau_1/\tau_0$ is holomorphic on the sector, not identically zero (as $Q\not\equiv0$ and $\beta_1$ is locally invertible), and tends to $0$; hence it is not constant. By the open mapping theorem the set where $\tau_1/\tau_0\in[0,\infty)$ has empty interior, so on a nonempty open subset of $U$ we have $|\tau_0+\tau_1|<|\tau_0|+|\tau_1|$. By the triangle inequality for the remaining terms,
+\[
+ \delta:=\int_U\Big(\sum_{F(z)=w}\frac{|Q(z)|}{|F'(z)|^2}-\big|(F_*Q)(w)\big|\Big)\dd A(w)>0,
+\]
+and $\delta$ does not depend on $\epsilon$.
+
+\emph{Mass bookkeeping.} For $\epsilon$ smaller than the distance from $U$ to $0$, using $F_*Q=Q$, the triangle inequality outside $U$, and \eqref{eq:cov},
+\[
+ \int_{|w|>\epsilon}|Q|\dd A+\delta\ \le\ \int_{|F(z)|>\epsilon}|Q|\dd A .
+\]
+Near $0$ we have $|F(z)|\le|z|+C|z|^{n+1}$, so $|F(z)|>\epsilon$ forces $|z|>\epsilon-C\epsilon^{n+1}$ for small $\epsilon$. Therefore
+\[
+ \delta\le\int_{\epsilon-C\epsilon^{n+1}<|z|\le\epsilon}|Q|\dd A=O\big(\epsilon^{-a}\cdot\epsilon\cdot\epsilon^{n+1}\big)=O(\epsilon^{n+2-a}),
+\]
+which tends to $0$ because $a\le n+1$. This contradicts $\delta>0$.
+\end{proof}
+
+\begin{remark}
+For polynomial $F$ one can instead use that $F$ maps a large outer annulus outside a disk, so that a fixed outer mass is lost; the deficit argument above has the advantage of applying verbatim to rational maps, which Section~\ref{sec:laurent} needs.
+\end{remark}
+
+\section{The rank theorem}\label{sec:rank}
+This section states and proves the main transversality result and its polynomial form.
+
+\begin{theorem}[Rank]\label{th:rank}
+Let $f_1,\dots,f_s$ be reduced stages \eqref{eq:stage} with $m_i$ slots and fixed exponents, and $F=f_s\circ\cdots\circ f_1$. Suppose $F\ne z$ and let $r=r(F)$. Then the differentials of $c_1,\dots,c_{r-1}$ with respect to all the slots are linearly independent, and
+\[
+ r\le\sum_{i=1}^sm_i .
+\]
+\end{theorem}
+\begin{proof}
+If $r=1$ there is nothing to prove for the rank, and $\sum_im_i\ge1$ since $F\ne z$. Let $k=r-1\ge1$, so $F=z+O(z^{k+2})$, and suppose the rows are dependent. Lemma~\ref{lem:ann} gives $q_0,\dots,q_s$, and Lemma~\ref{lem:trace} turns each relation $q_i=T_{f_i}q_{i-1}$ into $q_i=(f_i)_*q_{i-1}$. Composing, $F_*q_0=q_0$. If $\deg F\ge2$, Lemma~\ref{lem:mass} with $n=k+1$ and $a\le k+2$ gives a contradiction. If $\deg F=1$, then $F$ is a M\"obius map fixing $0$ with derivative $1$, so $F=z/(1+\gamma z)$ with $\gamma\ne0$ and $r=1$, contrary to $k\ge1$.
+
+For the bound, scale all slots: $x\mapsto\lambda x$ replaces each stage by $\lambda^{-1}f(\lambda z)$ and $F$ by $\lambda^{-1}F(\lambda z)$, so $c_j(\lambda x)=\lambda^jc_j(x)$. The radial vector $\rho=\sum x_{ij}\partial/\partial x_{ij}$ is nonzero (some stage has a slot) and $\mathrm dc_j(\rho)=jc_j=0$ for $j<r$. So $r-1$ independent rows vanish on a nonzero vector of a space of dimension $\sum_im_i$, giving $r-1\le\sum_im_i-1$.
+\end{proof}
+
+\begin{corollary}[Polynomial factors]\label{cor:poly}
+Let $f_i(z)=z+\sum_{j=1}^{m_i}a_{ij}z^{j+1}$ for $1\le i\le s$, not all equal to $z$, and let $F=f_s\circ\cdots\circ f_1$. Let $\mu_i$ be the number of distinct nonzero roots of $f_i(z)/z$. If $c_1=\cdots=c_k=0$ at this tuple, then:
+\begin{enumerate}
+\item $\mathrm dc_1,\dots,\mathrm dc_k$ are linearly independent in the coefficients $a_{ij}$, and also in the distinct roots of the factors with their multiplicities fixed;
+\item $k<r(F)\le\sum_i\mu_i\le\sum_im_i$.
+\end{enumerate}
+In particular, $c_1=\cdots=c_N=0$ with $N=\sum_im_i$ forces every $f_i=z$: this is Furter's rigidity $R(m_1,m_2)$ for two factors \cite{Fur}, first proved in general in \cite{Liq}.
+\end{corollary}
+\begin{proof}
+Write $f_i$ as a reduced stage with positive exponents and $\mu_i$ slots. A composite of polynomials of degrees not all one has degree at least two, so $F\ne z$ and $k\le r-1$. The rows are polynomial in the $a_{ij}$, and the roots-to-coefficients map is holomorphic, so rank in the slots implies rank in the coefficients by the chain rule. Theorem~\ref{th:rank} gives the rest.
+\end{proof}
+
+\begin{remark}
+Rank on a stratum of fixed multiplicities is the statement that matters: on the full coefficient space, rank at a point can come from directions that split a multiple root, and these are invisible to an argument that keeps multiplicities fixed. Theorem~\ref{th:rank} shows that the directions moving each multiple root as a unit already suffice. This is what later gives reducedness of special fibres in all intermediate dimensions.
+\end{remark}
+
+\section{From rank to exact counts}\label{sec:count}
+This section converts rank statements into finiteness, freeness and exact counts, using weighted homogeneity. We first record a standard lemma in the generality needed later.
+
+\begin{lemma}[Weighted complete intersections]\label{lem:count}
+Let $S=\C[y_1,\dots,y_N]$ be graded by positive integer weights $w_1,\dots,w_N$, and let $C_1,\dots,C_N\in S$ be weighted homogeneous of positive degrees $\delta_1,\dots,\delta_N$ whose only common zero is the origin. Then
+\begin{enumerate}
+\item $S$ is a free module of rank $\prod_j\delta_j/\prod_jw_j$ over the polynomial subring $\C[C_1,\dots,C_N]$; every fibre of $C=(C_1,\dots,C_N)$ has this length;
+\item every prefix $C_1,\dots,C_k$ is a regular sequence, so $V_k=V(C_1,\dots,C_k)$ is a complete intersection of dimension $N-k$ all of whose components pass through $0$;
+\item if $k<N$ and $\mathrm dC_1,\dots,\mathrm dC_k$ are independent at every nonzero point of $V_k$, then $(C_1,\dots,C_k)$ is radical, and it is prime when $N-k\ge2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The hypothesis makes $C_1,\dots,C_N$ a homogeneous system of parameters; as $S$ is Cohen--Macaulay it is a regular sequence, and so is every prefix \cite[Ch.~18]{Eis}. Lifting a homogeneous basis of $S/(C)$ and inducting on weight shows that the lifts generate $S$ over $T=\C[C_1,\dots,C_N]$; since $S$ is finite over $T$ and $\dim T=N$, the $C_j$ are algebraically independent. The Hilbert series of $S/(C)$ is $\prod_j(1-u^{\delta_j})/\prod_j(1-u^{w_j})$; dividing by $\prod_j(1-u^{\delta_j})$ recovers the Hilbert series of $S$, so the surjection from the free $T$-module on the lifts is an isomorphism, of rank equal to the value $\prod\delta_j/\prod w_j$ of the series at $u=1$. Freeness gives constant fibre length. Components of $V_k$ are stable under the contracting $\C^*$-action, so they contain $0$.
+For (3): a complete intersection is Cohen--Macaulay, so it has no embedded primes; each component has dimension $N-k\ge1$, hence contains nonzero points, where it is smooth by the Jacobian criterion; so the ring is generically reduced and therefore reduced. If $N-k\ge2$, the singular locus is contained in $\{0\}$, of codimension $\ge2$, so Serre's criterion ($R_1$ and $S_2$) shows the ring is normal \cite[Thm.~11.5 and Thm.~18.15]{Eis}. A positively graded normal ring with degree-zero part $\C$ is a domain.
+\end{proof}
+
+\begin{theorem}[Counts]\label{th:count}
+Let $m_1,\dots,m_s\ge0$ with $N=\sum_im_i>0$, and fix $u\ne0$.
+\begin{enumerate}
+\item \emph{(Coefficients.)} The map $(a_{ij})\mapsto(c_1,\dots,c_N)$ for $f_i=z+\sum_{j\le m_i}a_{ij}z^{j+1}$ is finite and free of rank $N!/\prod_im_i!$. The fibre $c_1=\cdots=c_{N-1}=0$, $c_N=u$ consists of exactly $N!/\prod_im_i!$ simple points, at each of which every $f_i$ has degree exactly $m_i+1$ and only simple roots. For $k<N$ the ideal $(c_1,\dots,c_k)$ is radical, and prime if $N-k\ge2$.
+\item \emph{(Prescribed multiplicities.)} Fix positive integers $t_{ij}$ ($1\le j\le m_i$) and put $f_i=z\prod_j(1+x_{ij}z)^{t_{ij}}$ with labelled slots. The map $(x_{ij})\mapsto(c_1,\dots,c_N)$ is finite and free of rank $N!$; the fibre above consists of $N!$ simple points, in each of which the slots of every stage are nonzero and pairwise distinct. Forgetting the labels inside each group of $n_{it}$ slots of stage $i$ with equal exponent $t$ gives exactly $N!/\prod_{i,t}n_{it}!$ distinct tuples of polynomials.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Give $a_{ij}$ weight $j$; then $c_k$ is weighted homogeneous of degree $k$. By Corollary~\ref{cor:poly} the only common zero of $c_1,\dots,c_N$ is $0$, so Lemma~\ref{lem:count} applies with $\delta=(1,\dots,N)$ and weights $(1,\dots,m_1,\dots,1,\dots,m_s)$, giving rank $N!/\prod_im_i!$. At a point of the fibre, $r(F)=N$, so $\sum_i\mu_i\ge N$ by Corollary~\ref{cor:poly}; as $\mu_i\le m_i$, every factor has $m_i$ distinct nonzero roots, hence full degree and simple roots. The first $N-1$ rows are independent there, and the weighted Euler vector $\rho=\sum_{i,j}ja_{ij}\partial/\partial a_{ij}$ lies in their kernel while $\mathrm dc_N(\rho)=Nu\ne0$; so the Jacobian is invertible and the point is simple. The radical and prime statements follow from Lemma~\ref{lem:count}(3) and Corollary~\ref{cor:poly}.
+
+(2) Give each slot weight one. At a nonzero tuple, merging equal slots within a stage and deleting zero slots produces reduced stages with at most $N$ slots in total and the same composite, which is not the identity, so Theorem~\ref{th:rank} shows that $c_1,\dots,c_N$ do not all vanish. Lemma~\ref{lem:count} gives rank $N!$. On the fibre $r=N$ forces the reduced form to have $N$ slots, so no slot vanishes or merges; the reduced slots are then the labelled slots, Theorem~\ref{th:rank} gives $N-1$ independent rows and the radial vector supplies the last. Permuting labels with equal exponent inside a stage does not change the polynomial and acts freely on the fibre, because slots are distinct.
+\end{proof}
+
+At points where slots merge, the labelled family moves each merged group together through every variation of the merged configuration, so Theorem~\ref{th:rank} also gives rank on all shorter prefixes in the labelled coordinates; Lemma~\ref{lem:count}(3) then applies there as well.
+
+\begin{corollary}[Rotations]\label{cor:rot}
+In the setting of Theorem~\ref{th:count}(2), the group of $N$th roots of unity acts on the unlabelled fibre by $x\mapsto\lambda x$ (which multiplies $c_N$ by $\lambda^N=1$). As a set with a cyclic group action, the fibre is isomorphic to the set of words of length $N$ containing the letter $(i,t)$ exactly $n_{it}$ times, with the group acting by rotating words.
+\end{corollary}
+\begin{proof}
+A finite set with an action of a cyclic group is determined up to isomorphism by the number of points fixed by each element, since these numbers determine the numbers of orbits of each size by M\"obius inversion. Let $\lambda$ have order $b\mid N$ and suppose an unlabelled tuple is fixed. Since the slots of a stage are distinct and nonzero, each group of equal-exponent slots is a union of free $\langle\lambda\rangle$-orbits, so $b\mid n_{it}$ for all $(i,t)$. An orbit $\{x,\lambda x,\dots,\lambda^{b-1}x\}$ contributes $\prod_k(1+\lambda^kxz)=1-(-x)^bz^b$, so every fixed stage has the form $f_i(z)=z\,\phi_i(z^b)$; then $\pi\circ f_i=\tilde f_i\circ\pi$ for $\pi(z)=z^b$ and $\tilde f_i(w)=w\,\phi_i(w)^b$, a stage whose slots are the values $y=-(-x)^b$, one per orbit, with exponents multiplied by $b$. Since $F(z)^b=z^b(1+uz^N+O(z^{N+1}))^b$, the descended composite $\tilde F$ satisfies $\tilde F(w)=w+buw^{N/b+1}+O(w^{N/b+2})$, so the first nonzero row of $\tilde F$ is $c_{N/b}(\tilde F)=bu$. Conversely every point of the descended fibre at $bu$, with slots in the prescribed groups of sizes $n_{it}/b$ and exponents $bt$, lifts to exactly one fixed unlabelled tuple, because each $y\ne0$ determines its orbit. By Theorem~\ref{th:count}(2) applied downstairs, the fixed count is $(N/b)!/\prod_{i,t}(n_{it}/b)!$ if $b$ divides every $n_{it}$ and $0$ otherwise. A word is fixed by rotation through $N/b$ places exactly when it is the $b$-fold repetition of a word of length $N/b$, and the number of these is the same expression. The two cyclic sets therefore have the same fixed-point counts.
+\end{proof}
+
+In the language of Reiner, Stanton and White \cite{RSW}, this realises the classical cyclic sieving phenomenon for words as the action on an actual reduced fibre; the $q$-multinomial coefficient is its Hilbert series. For example, in bidegree $(3,3)$ (two factors with $m_1=m_2=2$) the six normalised tuples form one orbit of size four and one of size two.
+
+\section{Inverse coefficients and the Polydegree Ideal Conjecture}\label{sec:pic}
+This section recalls the Lewis--Perry--Straub conjecture exactly as stated in \cite[\S1.1]{LPS}, proves it in every bidegree, and records its consequences.
+
+\paragraph{The conjecture.}
+For $e\ge1$ let $A_x(z)=1+x_1z+\cdots+x_ez^e$ and let $K_x=z+\sum_{n\ge1}g_{n,e}(x)z^{n+1}$ be the compositional inverse of $zA_x(z)$. Lagrange inversion gives
+\begin{equation}\label{eq:g}
+ g_{n,e}=\frac1{n+1}[z^n]A_x^{-n-1}
+ =\frac1{n+1}\sum_{\mathbf a\cdot\mathbb N=n}(-1)^{|\mathbf a|}\binom{n+|\mathbf a|}{\mathbf a,\,n}x_1^{a_1}\cdots x_e^{a_e},
+\end{equation}
+which is the definition of $g_{n,e}$ in \cite[\S1.1]{LPS} (there $|\mathbf a|=\sum a_i$ and $\mathbf a\cdot\mathbb N=\sum ia_i$). Lewis, Perry and Straub also define $\alpha_{i,j,e}=\sum_{\mathbf a\cdot\mathbb N=j-i}(-1)^{|\mathbf a|}\binom{|\mathbf a|+j+2}{\mathbf a,\,j+2}x^{\mathbf a}=[z^{j-i}]A_x^{-j-3}$ and the determinant
+\[
+ a_{d,e}=\det\big(\alpha_{i,j,e}\big)_{0\le i\le e-1,\ d-1\le j\le d+e-2}.
+\]
+\begin{quote}
+\textbf{Polydegree Ideal Conjecture} $\mathrm{PIC}(d,e)$ \cite[\S1.1]{LPS}. In $\Q[x_1,\dots,x_e]$, $\rad(g_{d,e},\dots,g_{d+e-1,e})$ is a maximal ideal and $a_{d,e}\notin\rad(g_{d,e},\dots,g_{d+e-2,e})$.
+\end{quote}
+They proved that $\mathrm{PIC}(d,e)$ implies $\mathcal G_{(d+e)}\subseteq\overline{\mathcal G_{(d,e+1)}}$ \cite[Thm.~3]{LPS}. Differentiating \eqref{eq:g} gives $\partial g_{j+1,e}/\partial x_{i+1}=-[z^{j-i}]A_x^{-j-3}=-\alpha_{i,j,e}$, so, with $M=d+e-1$,
+\begin{equation}\label{eq:det}
+ a_{d,e}=(-1)^e\det\frac{\partial(g_{d,e},\dots,g_{M,e})}{\partial(x_1,\dots,x_e)} .
+\end{equation}
+This Jacobian interpretation was observed in \cite{EPsmooth}.
+
+\paragraph{An elimination.}
+The inverse coefficients become composition coefficients after adjoining an auxiliary polynomial. Let $f$ be a polynomial tangent to the identity, $K=f^{-1}$ its inverse series, $U(y)=K(y)/y=1+\sum_{n\ge1}v_ny^n$, and let $g(y)=yB(y)$ with $B(y)=1+\sum_{n=1}^{d-1}b_ny^n$. Then
+\begin{equation}\label{eq:tri}
+ g(f(z))-z=f(z)\,(B-U)(f(z)),
+\end{equation}
+because $z=K(f(z))=f(z)U(f(z))$. Write $\beta_n=[y^n](B-U)$, so $\beta_n=b_n-v_n$ for $n<d$ and $\beta_n=-v_n$ for $n\ge d$. Expanding \eqref{eq:tri}, $c_n(g\circ f)=\beta_n+\sum_{l<n}\kappa_{n,l}\beta_l$ with coefficients $\kappa_{n,l}$ polynomial in the coefficients of $f$. This transformation is unitriangular, so for each $n$ the ideals $(c_1,\dots,c_n)$ and $(\beta_1,\dots,\beta_n)$ coincide, and at their common zeros the Jacobian rows are related by an invertible triangular matrix (derivatives of the $\kappa_{n,l}$ multiply vanishing $\beta_l$).
+
+\begin{theorem}[Polydegree Ideal Conjecture]\label{th:pic}
+Let $d\ge2$, $e\ge1$, $M=d+e-1$ and $I_k=(g_{d,e},\dots,g_{d+k-1,e})\subseteq\Q[x_1,\dots,x_e]$, with $I_0=0$.
+\begin{enumerate}
+\item $\rad(I_e)=(x_1,\dots,x_e)$.
+\item For $0\le k<e$, at every nonzero complex point of $V(I_k)$ the differentials of $g_{d,e},\dots,g_{d+k-1,e}$ are linearly independent. Hence $I_k$ is radical (over $\C$, and therefore over $\Q$), $V(I_k)$ is a complete intersection of dimension $e-k$ that is smooth away from $0$, and it is irreducible over $\C$ when $k\le e-2$.
+\item At every nonzero point of $V(I_{e-1})$ one has $x_e\,g_{M,e}\,a_{d,e}\ne0$. In particular $a_{d,e}\notin\rad(I_{e-1})$.
+\item For every $u\ne0$ the system $I_{e-1}=0$, $g_{M,e}=u$ has exactly $\binom{M}{e}$ distinct complex solutions, all simple.
+\end{enumerate}
+Thus $\mathrm{PIC}(d,e)$ holds for all $d\ge2$ and $e\ge1$.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:tri} to $f=zA_x$, so that $v_n=g_{n,e}$, and to the two-factor composite $g\circ f$, which has $N=(d-1)+e=M$ free coefficients.
+
+(1) Let $x\ne0$ with $g_{d,e}(x)=\cdots=g_{M,e}(x)=0$. Choose $b_n=v_n(x)$ for $n<d$. Then $\beta_1=\cdots=\beta_M=0$, so $c_1=\cdots=c_M=0$ for the non-identity pair $(g,f)$, contradicting Corollary~\ref{cor:poly}. So $V(I_e)=\{0\}$ over $\C$ and $\rad(I_e\C[x])=(x)$. If $x_i^p\in I_e\C[x]$, comparing coefficients in a $\Q$-basis of $\C$ gives $x_i^p\in I_e$; hence $\rad(I_e)=(x)$ in $\Q[x]$, a maximal ideal.
+
+(2) At a nonzero $x\in V(I_k)$ set again $b_n=v_n(x)$. Then $c_1,\dots,c_{d-1+k}$ vanish for the pair $(g,f)$, so by Corollary~\ref{cor:poly} their differentials in the variables $(b,x)$ are independent, and so are those of $\beta_1,\dots,\beta_{d-1+k}$. In these rows the block of derivatives with respect to $b$ is the identity on the first $d-1$ rows and zero on the rest, so $\mathrm dg_{d,e},\dots,\mathrm dg_{d+k-1,e}$ are independent in $x$. With $x_j$ of weight $j$, $g_{n,e}$ is weighted homogeneous of degree $n$, and by (1) Lemma~\ref{lem:count} applies to $g_{d,e},\dots,g_{M,e}$ with degrees $(d,\dots,M)$ and weights $(1,\dots,e)$. Part (3) of that lemma gives radicality and, for $e-k\ge2$, primality over $\C$. A $\Q$-ideal whose extension to $\C$ is radical is radical.
+
+(3) Let $x\ne0$ lie on $V(I_{e-1})$. By (1), $g_{M,e}(x)\ne0$. The first $e-1$ rows are independent by (2), the weighted Euler vector $\rho=\sum_jjx_j\partial/\partial x_j$ lies in their kernel, and $\mathrm dg_{M,e}(\rho)=Mg_{M,e}(x)\ne0$; so the $e\times e$ Jacobian is invertible, and $a_{d,e}(x)\ne0$ by \eqref{eq:det}. At the corresponding pair, $r(g\circ f)=M$, so by Corollary~\ref{cor:poly} the factor $f=zA_x$ has $e$ distinct nonzero roots and therefore $x_e\ne0$. Since $V(I_{e-1})$ is a cone of dimension one, it has nonzero points, so $a_{d,e}\notin\rad(I_{e-1})$.
+
+(4) By Lemma~\ref{lem:count}(1) the fibre has length $\prod_{n=d}^Mn/e!=\binom Me$, and by (3) all its points are simple.
+\end{proof}
+
+\paragraph{Charts.} Papers on this conjecture often work in the affine chart $x_1=1$ or $x_e=1$ of the cone $V(I_{e-1})$. Because the radial vector spans the tangent line of the cone at each nonzero point, the slice $x_j=1$ is transverse wherever $x_j\ne0$. So for every $d,e$ and $j$, the affine intersection $V(I_{e-1})\cap\{x_j=1\}$ is finite and reduced, and $g_{M,e}$ and $a_{d,e}$ are units on it. By Theorem~\ref{th:pic}(3) the chart $x_e=1$ meets every nonzero orbit of the cone. At each nonzero point the first $e-1$ rows together with any $e-1$ columns that omit a coordinate $x_j\ne0$ form an invertible matrix, since the radial vector has nonzero $j$th entry $jx_j$.
+
+\paragraph{Consequences for plane automorphisms.}
+Theorem~\ref{th:pic} and \cite[Thm.~3]{LPS} give $\mathcal G_{(d+e)}\subseteq\overline{\mathcal G_{(d,e+1)}}$ for all $d\ge2,e\ge1$; this was already a consequence of Furter's closure theorem together with liqsweep's proof of rigidity \cite{Fur,Liq}. Lewis, Perry and Straub also proved a sharper statement from the same hypotheses \cite[Thm.~5]{LPS}, which now becomes unconditional. Write $H_n=\{(X,Y+cX^n)\}$ and $K_n=\{(X+cY^n,Y)\}$ for the root subgroups, $c\in\C$.
+
+\begin{corollary}\label{cor:root}
+For all $d\ge2$, $e\ge1$, $c_0\in\C^*$ and $c_1,\dots,c_{d+e}\in\C$,
+\[
+ \Big(X+\sum_{r=0}^{d+e}c_rY^{d+e-r},\ Y\Big)\in\overline{\mathcal G_{(d,e+1)}}\cap\overline{\langle K_d,H_1,K_{e+1}\rangle}.
+\]
+In particular $K_{d+e}\subseteq\overline{\langle K_d,H_1,K_{e+1}\rangle}$.
+\end{corollary}
+\begin{proof}
+The hypotheses of \cite[Thm.~5]{LPS} ask for a complex point with $g_{d+i,e}=0$ for $0\le i\le e-2$, $g_{M,e}=c_0$ and $a_{d,e}\ne0$; Theorem~\ref{th:pic}(3),(4) supply $\binom Me$ such points for every $c_0\ne0$. The last statement is the case of $c_0Y^{d+e}$ alone, together with the identity.
+\end{proof}
+
+\section{Factorial moments}\label{sec:mom}
+This section applies the rank theorem to a family of moment problems. Let $\mathcal L_{\mathrm{fac}}$ be the linear functional on $\C[X_1,\dots,X_m]$ with $\mathcal L_{\mathrm{fac}}(X^\nu)=\prod_j\nu_j!$. The Strong Factorial Conjecture of Edo and van den Essen \cite{EvdE} asserts that for nonzero $P$, every interval of $N(P)$ consecutive positive integers, where $N(P)$ is the number of monomials of $P$, contains some $n$ with $\mathcal L_{\mathrm{fac}}(P^n)\ne0$. For $P=X_1\cdots X_m\sum_i\mu_iX_i$ this was proved in \cite[Cor.~8.2]{Liq}, using a reduction from \cite{EvdE}. The following result covers every power $(X_1\cdots X_m)^a$, counts equal coefficients once, and adds sharpness and exact counts.
+
+\begin{theorem}[Moving exponents]\label{th:mom}
+For positive integers $a,t_1,\dots,t_m$ let
+\begin{equation}\label{eq:mom}
+ H_n(\mu)=[z^n]\prod_{j=1}^m(1-\mu_jz)^{-t_j(n+1/a)},\qquad n\ge1 .
+\end{equation}
+At a nonzero $\mu\in\C^m$ with $l$ distinct nonzero entries, every $l$ consecutive positive indices contain an $n$ with $H_n(\mu)\ne0$. For $d\ge1$ and $M=d+m-1$, the system $H_d=\cdots=H_{M-1}=0$, $H_M=u\ne0$ has exactly $M!/(d-1)!$ ordered solutions, all simple and with distinct nonzero entries. On each shorter vanishing prefix away from $0$ the rows have full rank; the prefix ideals of length $k<m$ are radical, and prime for $k\le m-2$.
+\end{theorem}
+\begin{proof}
+Put $f(z)=z\prod_j(1-\mu_jz)^{t_j}$, $K=f^{-1}$ and $\sigma=1/a$. Changing variable $y=f(z)$ in the residue that extracts $[y^n](K/y)^\sigma$, and integrating by parts,
+\[
+ [y^n]\big(K(y)/y\big)^\sigma=[z^n]\,(f/z)^{-n-\sigma}\,\frac{zf'}{f}=\frac{\sigma}{n+\sigma}[z^n](f/z)^{-n-\sigma}=\frac{H_n}{an+1},
+\]
+where only powers of series with constant term one are taken. Thus $H_n$ is a nonzero multiple of the $n$th coefficient $v_n$ of $U=(K/y)^{1/a}$. The identity \eqref{eq:tri} generalises: for $g(y)=yB(y)^a$ with $B=1+\sum_{n<d}b_ny^n$,
+\[
+ g(f(z))-z=f(z)\,(B-U)(f(z))\sum_{\nu=0}^{a-1}\big(B^{a-1-\nu}U^\nu\big)(f(z)),
+\]
+and the last factor is a unit with constant term $a$, so the coefficient rows of $g\circ f$ are again triangular in the $\beta_n=[y^n](B-U)$ with constant nonzero diagonal.
+
+Gap: if $H_d=\cdots=H_{d+l-1}=0$ with $\mu\ne0$, choose $b_n=v_n$ for $n<d$; then $r(g\circ f)\ge d+l$, while $f$ and $g$ have together at most $l+(d-1)$ distinct nonzero roots (counted per factor), contradicting Corollary~\ref{cor:poly}. Rank: Theorem~\ref{th:rank} applies to the reduced stages of $f$ (merging equal $\mu_j$, which is a variation of the $\mu_j$ moving together) and of $g=yB^a$ (moving the distinct roots of $B$, a variation of its coefficients); so the vanished rows of $g\circ f$ are independent in $(\mu,b)$, and elimination of $b$ as in Theorem~\ref{th:pic} gives independence of the $H_n$ in $\mu$. Counts: the $H_n$ are homogeneous of degree $n$ in $\mu$ (weights one), and the gap statement with $l\le m$ shows that $H_d,\dots,H_M$ vanish together only at $0$; Lemma~\ref{lem:count} gives length $\prod_{n=d}^Mn=M!/(d-1)!$ and the prefix statements. At a point of the fibre the gap statement forces $l=m$, so entries are distinct and nonzero, and the radial vector supplies the last row as before.
+\end{proof}
+
+\begin{corollary}\label{cor:fac}
+Let $P=(X_1\cdots X_m)^a\sum_{j=1}^m\mu_jX_j\ne0$ with $a\ge1$, and let $l$ be the number of distinct nonzero $\mu_j$. Every $l$ consecutive positive integers contain an $n$ with $\mathcal L_{\mathrm{fac}}(P^n)\ne0$. For each $m,a$ and $d\ge1$ the bound is attained: some $\mu$ with $l=m$ gives $\mathcal L_{\mathrm{fac}}(P^n)=0$ for the $m-1$ values $n=d,\dots,d+m-2$.
+\end{corollary}
+\begin{proof}
+With all $t_j=a$, expanding $P^n$ by the multinomial theorem and applying $\mathcal L_{\mathrm{fac}}$ gives
+\[
+ \frac{\mathcal L_{\mathrm{fac}}(P^n)}{n!\,((an)!)^m}=\sum_{r_1+\cdots+r_m=n}\ \prod_j\binom{an+r_j}{r_j}\mu_j^{r_j}=H_n(\mu),
+\]
+because $\binom{an+r}{r}=(-1)^r\binom{-(an+1)}{r}$. Theorem~\ref{th:mom} gives both statements. For example, with $m=a=2$ and $\mu=(1,-1)$, $H_1=0$ and $\mathcal L_{\mathrm{fac}}(P^2)=2\,(4!)^2\cdot5=5760$.
+\end{proof}
+
+Since $l$ is at most the number $N(P)$ of monomials of $P$, Corollary~\ref{cor:fac} proves the Strong Factorial Conjecture for this family; for $a=1$ this is \cite[Cor.~8.2]{Liq}.
+
+\section{Period two and the Laurent double pole}\label{sec:laurent}
+This section proves a rank theorem for the second iterate of $-z/A(z)$, and uses an involution to translate it into the constant-term problem for Laurent polynomials with a pole of order two. It depends only on Sections~\ref{sec:qd}--\ref{sec:count}.
+
+\paragraph{The conjecture.}
+For integers $m,n\ge1$ and a Laurent polynomial $L=z^{-m}+x_{-m+1}z^{-m+1}+\cdots+x_{n-1}z^{n-1}+z^n$, let $\mathsf M_j=[z^0]L^j$ be the constant term of $L^j$.
+\begin{quote}
+\textbf{Conjecture 1} of \cite{ESV}. $\mathsf M_1,\dots,\mathsf M_{m+n}$ generate the unit ideal in $\C[x_{-m+1},\dots,x_{n-1}]$.
+\end{quote}
+Erman, Smith and V\'arilly-Alvarado proved that, if the conjecture holds, the ideal $(\mathsf M_1,\dots,\mathsf M_{m+n-1})$ has degree equal to the Eulerian number counting permutations of $m+n-1$ letters with $m-1$ ascents \cite[Thm.~2]{ESV}. We treat $m=2$, writing $D=n+2\ge3$ and $L=A(z)/z^2$ with
+\begin{equation}\label{eq:esv}
+ A(z)=1+x_1z+\cdots+x_{D-1}z^{D-1}+x_Dz^D,\qquad \mathsf M_j=[z^{2j}]A(z)^j,
+\end{equation}
+with $x_D=1$ unless stated otherwise (so $x_i$ is the coefficient of $z^{i-2}$ in $L$). The case $n=2$, $m\ge1$ follows by the substitution $z\mapsto1/z$, which preserves constant terms and exchanges the extreme exponents. The case $m=1$ is elementary (Remark~\ref{rem:simple}).
+
+\begin{theorem}[Period two]\label{th:period}
+Let $A=\prod_{j=1}^\ell(1+x_jz)^{t_j}$ with distinct nonzero $x_j$, positive integers $t_j$ and $\deg A\ge2$. Let $\eta(z)=-z/A(z)$, $F=\eta\circ\eta$ and $C_j=[z^{2j+1}](F-z)$. If $C_1=\cdots=C_k=0$, then $\mathrm dC_1,\dots,\mathrm dC_k$ are linearly independent in $(x_1,\dots,x_\ell)$ and $k<\ell$.
+\end{theorem}
+\begin{proof}
+Since $F\circ\eta=\eta\circ F$ and $\eta'(0)=-1$, if $F(z)=z+cz^{p+1}+\cdots$ with $c\ne0$, comparing the coefficients of $z^{p+1}$ in $F(\eta(z))$ and $\eta(F(z))$ gives $(-1)^{p+1}c=-c$, so $p$ is even. Hence $C_1=\cdots=C_k=0$ implies $F=z+O(z^{2k+3})$. Moreover $F$ is a rational map of degree $(\deg A)^2\ge4$.
+
+Suppose $\sum_jb_j\mathrm dC_j=0$ with $b\ne0$, and let $q=\sum_jb_jz^{-2j-2}\in\mathcal L$, of even pole order $a\le2k+2$. As in Lemma~\ref{lem:ann}, $\langle q,\dot F/F'\rangle=0$ for every variation. A variation of the slots varies both copies of $\eta$, and the chain rule gives $\dot F/F'=(\dot\eta/\eta')\circ\eta/\eta'+\dot\eta/\eta'$. Changing variable in the first term (Lemma~\ref{lem:ann} only needs $\eta'(0)\ne0$) shows that $Q=q+T_\eta q$ satisfies $\langle Q,\dot\eta/\eta'\rangle=0$. The leading term $b_kz^{-a}$ of $q$ is transported to $(-1)^{a-2}b_kz^{-a}=b_kz^{-a}$, so $Q\ne0$, of pole order $a$. Since $T_\eta^2=T_F$ and $T_Fq=q$, we get $T_\eta Q=Q$.
+
+Now $\eta=-f$ with $f=z\prod_j(1+x_jz)^{-t_j}$, a reduced stage with $\ell$ slots, and $\dot\eta/\eta'=\dot f/f'$. By \eqref{eq:span} and the division argument of Lemma~\ref{lem:ann}, $Q=D_fH$ with $H$ supported in degrees $\le-\ell-3$. Lemma~\ref{lem:trace} gives $f_*Q=T_fQ$. For $\sigma(w)=-w$ both $\sigma_*$ and $T_\sigma$ send $P(w)$ to $P(-w)$ on $\mathcal L$, so $\eta_*Q=\sigma_*f_*Q=T_\sigma T_fQ=T_\eta Q=Q$. Hence $F_*Q=Q$, and Lemma~\ref{lem:mass} with $n=2k+2$ and $a\le2k+2$ contradicts $\deg F\ge4$. The bound $k<\ell$ follows from the radial vector as in Theorem~\ref{th:rank}: scaling all $x_j$ by $\lambda$ multiplies $C_j$ by $\lambda^{2j}$.
+\end{proof}
+
+The degree condition matters: for $A=1+xz$ the map $\eta$ is a M\"obius involution, $F=z$, and every $C_j$ vanishes.
+
+\paragraph{An involution.}
+Let $A(0)=1$, $\phi(z)=zA(z)^{-1/2}$ (the branch with $\phi'(0)=1$), $K=\phi^{-1}$ and $\iota=K\circ(-\phi)$, the formal involution exchanging the two branches of $z\mapsto z^2/A(z)$ at $0$. Lagrange inversion in its logarithmic form gives $[w^l]\log(K(w)/w)=\frac1l[z^l]A(z)^{l/2}$ for $l\ge1$, so the even coefficients are $[w^{2j}]\log(K(w)/w)=\mathsf M_j/(2j)$. Multiplying $K(w)$ by $K(-w)$ and substituting $w=\phi(z)$ gives the exact identity
+\begin{equation}\label{eq:iota}
+ \iota(z)=\eta(z)\exp\Big(\sum_{j\ge1}\frac{\mathsf M_j}{j}\phi(z)^{2j}\Big),\qquad \eta=-z/A .
+\end{equation}
+
+\begin{lemma}\label{lem:invol}
+Modulo the ideal $(\mathsf M_1,\dots,\mathsf M_{j-1})$ of the polynomial ring in the coefficients of $A$,
+\[
+ [z^{2j+1}]\big(\eta\circ\eta-z\big)\equiv-\frac{2}{j}\mathsf M_j .
+\]
+Consequently, for every $k$ the ideals $(\mathsf M_1,\dots,\mathsf M_k)$ and $(C_1,\dots,C_k)$ coincide, and at their common zeros the Jacobian rows are related by an invertible triangular matrix.
+\end{lemma}
+\begin{proof}
+Work with power series whose coefficients lie in the quotient by $(\mathsf M_1,\dots,\mathsf M_{j-1})$. Since $\phi(z)^{2i}=z^{2i}+O(z^{2i+1})$, \eqref{eq:iota} gives $\iota=\eta\,(1+\frac{\mathsf M_j}{j}z^{2j}+O(z^{2j+1}))$, and as $\eta=-z+O(z^2)$,
+\[
+ \eta=\iota+\epsilon,\qquad \epsilon=\frac{\mathsf M_j}{j}z^{2j+1}+O(z^{2j+2}).
+\]
+Then $\eta\circ\eta=\iota\circ(\iota+\epsilon)+\epsilon\circ(\iota+\epsilon)=\iota\circ\iota+\iota'(\iota)\,\epsilon+\epsilon\circ\iota+O(z^{2j+2})$. Here $\iota\circ\iota=z$ because $\iota$ is an involution, $\iota'(\iota(z))=-1+O(z)$, and $\epsilon(\iota(z))=\frac{\mathsf M_j}{j}(-z)^{2j+1}+O(z^{2j+2})$. Both corrections equal $-\frac{\mathsf M_j}{j}z^{2j+1}$ to leading order, which proves the congruence. Inductively, $C_j\equiv-\frac2j\mathsf M_j$ modulo $(\mathsf M_1,\dots,\mathsf M_{j-1})$ and also modulo $(C_1,\dots,C_{j-1})$, so the two families generate the same ideals. Writing $C_j=-\frac2j\mathsf M_j+\sum_{i<j}u_{ji}\mathsf M_i$ and differentiating at a common zero gives a unitriangular relation between the Jacobian rows, up to the nonzero diagonal $-2/j$.
+\end{proof}
+
+\begin{theorem}[Double pole]\label{th:double}
+Let $D\ge3$ and $x_D=1$ in \eqref{eq:esv}. Then $\mathsf M_1,\dots,\mathsf M_D$ generate the unit ideal of $\C[x_1,\dots,x_{D-1}]$ (Conjecture~1 of \cite{ESV} for $m=2$, $n=D-2$). The system $\mathsf M_1=\cdots=\mathsf M_{D-1}=0$ has exactly $2^{D-1}-D$ distinct complex solutions, all simple, and at each of them $A$ has $D$ distinct roots. The same holds for extreme exponents $-(D-2)$ and $2$.
+\end{theorem}
+\begin{proof}
+Write $A=\prod_j(1+x'_jz)^{t_j}$ with $\ell$ distinct roots; $\deg A=D\ge3$. If $\mathsf M_1,\dots,\mathsf M_k$ vanish, then by Lemma~\ref{lem:invol} so do $C_1,\dots,C_k$, and Theorem~\ref{th:period} gives $k<\ell\le D$. So $\mathsf M_1,\dots,\mathsf M_D$ have no common zero, and the Nullstellensatz gives the unit ideal. With $k=D-1$ we get $\ell=D$: $A$ has $D$ distinct roots. The rows $\mathrm d\mathsf M_1,\dots,\mathrm d\mathsf M_{D-1}$ are independent in the $D$ roots (Theorem~\ref{th:period} and Lemma~\ref{lem:invol}), hence in the coefficients $x_1,\dots,x_D$. Give $x_i$ weight $i$, so $\mathsf M_j$ has weight $2j$ and $x_D$ weight $D$. The radial vector is in the kernel of these rows and changes $x_D$ at nonzero speed, so on the slice $x_D=1$ the Jacobian in $x_1,\dots,x_{D-1}$ is invertible: all solutions are simple.
+
+To count, consider the cone $W=V(\mathsf M_1,\dots,\mathsf M_{D-1})\subseteq\C^D$ with $x_D$ free. At a nonzero point of $W$ with $x_D=0$, the polynomial $A$ has degree $<D$; if its degree is at least two the argument above gives $D-1<\ell\le D-1$, a contradiction; degree $0$ means $x=0$; so $\deg A=1$ and the point lies on the punctured $x_1$-axis, which is indeed in $W$ (there $\eta$ is a M\"obius involution). On that axis, with $A=1+x_1z$,
+\[
+ \frac{\partial\mathsf M_j}{\partial x_i}=j[z^{2j-i}]A^{j-1}=j\binom{j-1}{2j-i}x_1^{2j-i},
+\]
+which vanishes for $i<j+1$ and equals $jx_1^{j-1}$ for $i=j+1$; so the rows are independent on the axis too, and $W$ is smooth of dimension one away from $0$. Being a weighted cone of dimension one, $W$ is the union of finitely many closures of $\C^*$-orbits. Choose $c\ne0$ such that $Y=x_D+cx_1^D$ does not vanish on any of these orbits. Then $\mathsf M_1,\dots,\mathsf M_{D-1},Y$ have only the common zero $0$, and Lemma~\ref{lem:count} with degrees $(2,4,\dots,2D-2,D)$ and weights $(1,\dots,D)$ gives fibre length $2^{D-1}(D-1)!\,D/D!=2^{D-1}$ for $Y=1$; all these points are simple by the radial argument. Exactly $D$ of them lie on the axis ($cx_1^D=1$). On every other orbit $x_D$ and $Y$ are nonzero functions of the same weight, so the orbit meets $\{x_D=1\}$ and $\{Y=1\}$ in the same number of points. Hence the slice $x_D=1$ has $2^{D-1}-D$ points. The last sentence follows from $z\mapsto1/z$.
+\end{proof}
+
+For $D=3$ the equations are $x_2=0$ and $2x_1+x_2^2=0$, with the single solution $x_1=x_2=0$, where $\mathsf M_3=3$. For $D=5$ there are eleven solutions.
+
+\begin{remark}[The simple pole]\label{rem:simple}
+For $m=1$, $\mathsf M_j=[z^j]A^j$ with $A=zL$ of degree $n+1$, and Lagrange inversion gives $[w^j]\log(K_1(w)/w)=\mathsf M_j/j$ for the inverse $K_1$ of $z/A$. So $\mathsf M_1=\cdots=\mathsf M_k=0$ means $z/A=z+O(z^{k+2})$, that is $A=1+O(z^{k+1})$. Since $A$ has leading coefficient one and degree $n+1$, $\mathsf M_1,\dots,\mathsf M_{n+1}$ cannot all vanish, and $\mathsf M_1=\cdots=\mathsf M_n=0$ has the single solution $A=1+z^{n+1}$, which is reduced because $\mathsf M_j=jx_j+(\text{a polynomial in }x_1,\dots,x_{j-1})$ for $j\le n$, where $x_j$ is the coefficient of $z^j$ in $A$, in agreement with the Eulerian number for $m=1$. This case is elementary; we include it only for completeness.
+\end{remark}
+
+\begin{remark}[An endpoint]\label{rem:endpoint}
+Conjecture~1 of \cite{ESV} uses the first $m+n$ constant terms and is stated as suggested by Problem~2.11 of Sturmfels's lecture notes \cite{Stu}. The web draft of those notes \cite{Stu} prints that problem for the symmetric case with zero constant coefficient, $L=z^{-n}+\cdots+z^n$, as asking whether $\mathsf M_2,\dots,\mathsf M_{2n-1}$ generate the unit ideal, with the preceding ideal displayed as $(\mathsf M_2,\dots,\mathsf M_{2n-2})$; its worked example for $n=3$ uses $\mathsf M_2,\dots,\mathsf M_5$ for that preceding ideal, which matches the indexing of \cite{ESV}. The literal printed endpoint fails already for $n=2$: for $L=z^{-2}+az^{-1}+bz+z^2$ with $a^4=-1$ and $b=-1/a$, the constant terms of $L,L^2,L^3,L^4$ are $0,0,0,-12$. We make no statement about other printings of \cite{Stu}.
+\end{remark}
+
+\subsection{Prescribed multiplicities}
+This subsection counts solutions when the roots of $A$ carry prescribed multiplicities; for simple roots it gives a second proof of the count in Theorem~\ref{th:double}.
+
+\begin{theorem}[Labelled double-pole count]\label{th:lbl}
+For $N\ge2$ and positive integers $t_1,\dots,t_N$, let $A=\prod_{i=1}^N(1+y_iz)^{t_i}$ with labelled slots $y_i$, and let $s$ be the number of $i$ with $t_i=1$. The system
+\[
+ \mathsf M_1=\cdots=\mathsf M_{N-1}=0,\qquad y_1y_2\cdots y_N=1
+\]
+has exactly $N!\,(2^{N-1}-s)$ solutions, all simple, and no two slots coincide at any of them.
+\end{theorem}
+\begin{proof}
+At a solution no slot vanishes, so $\deg A=\sum t_i\ge2$. If slots coincided, $A$ would have at most $N-1$ distinct roots and Theorem~\ref{th:period} with Lemma~\ref{lem:invol} would give $N-1<N-1$; so slots are distinct, the $N-1$ rows are independent in the slots, and the radial vector moves $\prod y_i$ at nonzero speed. So all solutions are simple.
+
+Each $\mathsf M_j=[z^{2j}]A^j$ is homogeneous of degree $2j$ in $y$. Homogenise the last equation to $\prod_iy_i=w^N$ in $\mathbb P^N$ with coordinates $(y:w)$. At a point with $w=0$ some slot vanishes. Merging coincident slots, if $\deg A\ge2$ the rank bound gives $N-1<(\text{number of distinct nonzero slots})\le N-1$, impossible; and $\deg A=0$ is impossible in projective space. So $\deg A=1$: exactly one slot is nonzero and its exponent is $1$. These are the $s$ coordinate points $P_i$ ($t_i=1$), so the projective intersection is finite and Bezout's theorem gives total length $N\prod_{j=1}^{N-1}2j=N!\,2^{N-1}$.
+
+At $P_i$ set $y_i=1$ and use the remaining slots $v=(y_l)_{l\ne i}$ and $w$ as local coordinates. The lowest-degree part of $\mathsf M_j$ in $v$ comes from the top term $z^j$ of $(1+z)^j$, namely
+\[
+ G_j(v)=[z^j]\prod_{l\ne i}(1+v_lz)^{jt_l},\qquad 1\le j\le N-1 .
+\]
+Each $G_j$ is homogeneous of degree $j$ in $v$, and they vanish together only at $v=0$: with $A'=\prod_{l\ne i}(1+v_lz)^{t_l}$, Lagrange inversion in logarithmic form for the inverse of $z/A'$ (as in Remark~\ref{rem:simple}) shows that $G_1=\cdots=G_{N-1}=0$ forces $A'=1+O(z^N)$, that is $\sum_{l\ne i}t_lv_l^p=0$ for $1\le p\le N-1$; grouping equal nonzero values of $v_l$ with their positive total weights and using the Vandermonde determinant, no $v_l$ is nonzero. So $G_1,\dots,G_{N-1}$ is a homogeneous system of parameters, hence a regular sequence in $\C[v]$. By the theorem of Valabrega and Valla \cite{VV}, if the initial forms of $f_1,\dots,f_r$ in a regular local ring form a regular sequence in the associated graded ring, then the associated graded ring of $\mathcal O/(f_1,\dots,f_r)$ is the polynomial ring modulo those initial forms; hence the local length of $(\mathsf M_1,\dots,\mathsf M_{N-1})$ at $v=0$ in the $v$-variables is $\prod_{j=1}^{N-1}j=(N-1)!$. The $\mathsf M_j$ do not involve $w$, and the remaining equation $w^N=\prod_{l\ne i}v_l$ is monic in $w$ with nilpotent constant term in that Artinian ring; so the local ring at $P_i$ is free of rank $N$ over it and the local length at $P_i$ is $N\cdot(N-1)!=N!$. Subtracting $sN!$ from the Bezout total gives $N!(2^{N-1}-s)$ affine solutions, each simple.
+\end{proof}
+
+For $t_i=1$ for all $i$, division by $N!$ (the slots are distinct) recovers $2^{N-1}-N$.
+
+\subsection{The filtered quotient and the rotation action}
+This subsection computes the graded structure of the finite set of Theorem~\ref{th:double} and the action of rotations on it. Erman, Smith and V\'arilly-Alvarado observed, following Postnikov (cf.\ \cite[\S6]{LP}), that the orbit sizes in their decomposition of the Eulerian number for \emph{generic} complete intersections match circular permutations under rotation \cite[\S3]{ESV}. We prove the corresponding statement for the actual double-pole system.
+
+Let $R=\C[x_1,\dots,x_D]/(\mathsf M_1,\dots,\mathsf M_{D-1})$ be the coordinate ring of the cone $W$ of the proof of Theorem~\ref{th:double}, graded by weight. Let $Z$ be the slice $x_D=1$, a reduced set of $2^{D-1}-D$ points, and filter its coordinate ring by weight (polynomials of weight $\le w$). The rotation $x_i\mapsto\lambda^ix_i$ ($\lambda^D=1$) preserves $Z$ and the filtration.
+
+\begin{theorem}[Hilbert series and rotations]\label{th:hil}
+Let $h_0=(D-1)(D-2)/2$. The associated graded ring of $\C[Z]$ has Hilbert series
+\begin{equation}\label{eq:hil}
+ P_D(T)=\prod_{i=1}^{D-1}(1+T^i)-T^{h_0}\big(1+T+\cdots+T^{D-1}\big).
+\end{equation}
+A rotation of order $b>1$, $b\mid D$, fixes no point of $Z$ if $b$ is even and exactly $2^{D/b-1}$ points if $b$ is odd. As a set with an action of $\Z/D$, $Z$ is isomorphic to the set of circular orders of $\{0,\dots,D-1\}$ with exactly two circular ascents, with $\Z/D$ acting by adding one modulo $D$.
+\end{theorem}
+\begin{proof}
+\emph{The ring $R$.} By the proof of Theorem~\ref{th:double} and Lemma~\ref{lem:count}, $R$ is a reduced one-dimensional complete intersection with Hilbert series $H_R=\prod_{j=1}^{D-1}(1-T^{2j})/\prod_{i=1}^D(1-T^i)$. Its minimal primes are those of the $x_1$-axis (with ideal $P_0=(x_2,\dots,x_D)$) and of the other orbit closures.
+
+\emph{The axis ideal.} Let $I_0\subseteq R$ be the ideal of functions vanishing on every component except the axis. Since $R$ is reduced, $I_0\cap P_0=0$, so restriction to the axis embeds $I_0$ as a graded ideal of $R/P_0=\C[x_1]$; hence $I_0\cong x_1^h\C[x_1]$ for some $h$, with Hilbert series $T^h/(1-T)$. Also $I_0=\ann_R(x_D)$ and $I_0\,x_j=0$ for $j\ge2$, because the products vanish on every component.
+
+\emph{$h\le h_0$.} Every monomial of $\mathsf M_i$ has weight $2i$ and total degree at most $i$, so it contains some $x_j$ with $j\ge2$; write $\mathsf M_i=\sum_{j=2}^DB_{ij}x_j$, assigning each monomial to its least such $j$. In $R$, $B\,(x_2,\dots,x_D)^{\mathsf T}=0$, so $\Delta=\det B$ satisfies $\Delta x_j=0$ for $j\ge2$; hence $\Delta$ vanishes on every component other than the axis and lies in $I_0$. Its weight is $\sum_i2i-\sum_{j=2}^Dj=h_0$. On the axis, $B_{ij}$ restricts to $\partial\mathsf M_i/\partial x_j$ (the monomials linear in $x_j$ and otherwise in $x_1$ are assigned to $x_j$), which by the computation in the proof of Theorem~\ref{th:double} is upper triangular with diagonal $ix_1^{i-1}$; so $\Delta$ restricts to $(D-1)!\,x_1^{h_0}\ne0$.
+
+\emph{$h\ge h_0$.} The element $Y=x_D+cx_1^D$ from the proof of Theorem~\ref{th:double} is a nonzerodivisor on $R$, and $G=R/YR=\C[x]/(\mathsf M_1,\dots,\mathsf M_{D-1},Y)$ is a graded Artinian complete intersection, hence Gorenstein, with socle in weight $s_0=\sum_{j=1}^{D-1}2j+D-\sum_{i=1}^Di=D(D-1)/2$; multiplication $G_w\times G_{s_0-w}\to G_{s_0}\cong\C$ is a perfect pairing \cite[Ch.~21]{Eis}. Let $u\in I_0$ be nonzero of the least weight $h$. If $u=Yv$, then $Yx_Dv=0$, so $x_Dv=0$ and $v\in I_0$ has smaller weight; hence $u\notin YR$ and $\bar u\ne0$ in $G$. Choose $\bar g\in G_{s_0-h}$ with $\bar u\bar g\ne0$. As $ux_j=0$ for $j\ge2$, we may take $g=x_1^{s_0-h}$. But $uY=c\,ux_1^D$ because $ux_D=0$; so if $s_0-h\ge D$ then $ux_1^{s_0-h}\in YR$, a contradiction. Hence $s_0-h\le D-1$, that is $h\ge s_0-D+1=h_0$.
+
+\emph{The Hilbert series.} So $h=h_0$. Let $S=R/I_0$, the coordinate ring of the union of the non-axis components; it is reduced, $x_D$ is a nonzerodivisor on it (it vanishes on no non-axis component), and $H_S=H_R-T^{h_0}/(1-T)$. Since $I_0x_D=0$, every $u\in I_0$ satisfies $u=-u(x_D-1)$, so $\C[Z]=R/(x_D-1)=S/(x_D-1)$. For a homogeneous nonzerodivisor $x_D$ of weight $D$, the associated graded ring of $S/(x_D-1)$ for the weight filtration is $S/x_DS$, because the top-weight part of $(x_D-1)p$ is $x_D$ times the top part of $p$. Hence the Hilbert series is $(1-T^D)H_S$. Now $(1-T^D)H_R=\prod_{j=1}^{D-1}(1-T^{2j})/\prod_{i=1}^{D-1}(1-T^i)=\prod_{i=1}^{D-1}(1+T^i)$, which gives \eqref{eq:hil}.
+
+\emph{Rotations.} The rotation preserves the weight filtration and acts on weight $w$ by $\lambda^w$, so its trace on $\C[Z]$ is $P_D(\lambda)$; on the functions on a finite reduced set, that trace is the number of fixed points. If $\lambda$ has order $b>1$ with $b\mid D$, then $\sum_{k=0}^{D-1}\lambda^k=0$. If $b$ is even, the factor $1+\lambda^{b/2}$ vanishes. If $b$ is odd, $\prod_{\zeta^b=1}(1+\zeta)=2$, the product over $i=1,\dots,D$ consists of $D/b$ full periods, and the factor $i=D$ equals $2$; so $P_D(\lambda)=2^{D/b}/2$.
+
+\emph{Circular orders.} As in Corollary~\ref{cor:rot}, it suffices to show that an element of order $b>1$ of $\Z/D$ fixes $0$ circular orders if $b$ is even and $2^{D/b-1}$ if $b$ is odd, and that there are $2^{D-1}-D$ circular orders in all. Encode a circular order of $\Z/D$ by its successor permutation $s$, a single $D$-cycle, and write $s(v)\equiv v-a_v\pmod D$ with $1\le a_v\le D-1$. There is a circular ascent at $v$ exactly when $s(v)>v$ as integers in $\{0,\dots,D-1\}$, that is when $a_v>v$; then $s(v)-v=-a_v+D$, and otherwise $s(v)-v=-a_v$. Summing around the cycle gives $\sum_va_v=D\cdot\#\{\text{ascents}\}$, so the orders with two circular ascents are the $D$-cycles with $\sum_va_v=2D$. Reading the order from $0$ as $0,w_1,\dots,w_{D-1}$, the steps out of $0$ and into $0$ are an ascent and a descent, so two circular ascents means that $w$ is a permutation of $\{1,\dots,D-1\}$ with exactly one ascent; there are $2^{D-1}-D$ of these (an Eulerian number).
+
+Let $E=D/b$; the element of order $b$ is $v\mapsto v+E$. It fixes the order if and only if $s(v+E)=s(v)+E$ for all $v$, that is $a_{v+E}=a_v$. Then $\sum_{r=0}^{E-1}a_r=2E$, and $s$ induces a permutation $\bar s(r)=r-a_r$ of $\Z/E$, which must be an $E$-cycle. Following $s$ for $E$ steps from $0$ visits each residue once and arrives at $-\sum_ra_r=-2E\bmod D$; so $s$ is a single $D$-cycle if and only if $\bar s$ is an $E$-cycle and $-2E$ generates $E\Z/D\Z\cong\Z/b$, which holds if and only if $b$ is odd. For odd $b$ count the tuples $(a_0,\dots,a_{E-1})$ with $a_r\ge1$, $\sum a_r=2E$ and $\bar s$ an $E$-cycle. If $E=1$ the only tuple is $a_0=2$. If $E\ge2$, each $a_r\le E+1$. If some $a_r=E+1$, the others all equal $1$, so $\bar s(r)=r-1$ for every $r$, an $E$-cycle: $E$ tuples. Otherwise $a_r\le E$, and $a_r=E$ would make $r$ a fixed point of $\bar s$; so $1\le a_r\le E-1$ and the tuple is the code of a circular order of $\Z/E$ with two circular ascents: $2^{E-1}-E$ tuples. In all cases the count is $2^{E-1}=2^{D/b-1}$, as for $Z$.
+\end{proof}
+
+The value $P_D(\lambda)$ at roots of unity makes $(Z,\Z/D,P_D)$ a cyclic sieving triple in the sense of \cite{RSW}. The theorem does not give an explicit basis of the quotient indexed by permutations, which is the first question of \cite[\S4.2]{ESV}; it shows only that the weight filtration has graded pieces of the dimensions recorded by \eqref{eq:hil}.
+
+\section{Relation to prior work}\label{sec:prior}
+This section states precisely what is taken from earlier work and what the present results add to it.
+
+\paragraph{Rigidity and the containments.} Corollary~\ref{cor:poly} reproves Furter's rigidity conjecture $R(m,n)$ \cite{Fur} and its many-factor form; that conjecture, the finite flat degree $\binom{m+n}m$ counted with multiplicity, generic reducedness, and the length-two closure description were first proved by liqsweep \cite{Liq} by a different, dynamical argument (attracting fixed points and critical values). The present contribution is transversality on all vanishing prefixes in the factor parameters, which gives the second clause of $\mathrm{PIC}$, reducedness of the special fibres, the exact counts and the rotation action.
+
+\paragraph{Method.} Contraction of push-forwards of quadratic differentials is Thurston's; Epstein used it to prove transversality statements in holomorphic dynamics, including at parabolic points \cite{Eps,BE}, and Banerjee, Buff, Canela and Epstein compared masses on shrinking neighbourhoods in a related family \cite{BBCE}. Our Lemmas~\ref{lem:ann}--\ref{lem:mass} adapt this to the restricted parameter spaces at hand (factor coefficients, and moving each multiple root as a unit), where a transversality statement for an ambient family does not transfer automatically. We have not determined whether a general deformation theorem in Epstein's framework implies Theorem~\ref{th:rank} directly.
+
+\paragraph{Evidence Press releases on the same conjecture.} These releases are immutable and remain correct as published; the following describes how the present results relate to them.
+\begin{itemize}
+\item \emph{Smooth-point certificates} \cite{EPsmooth} identified $a_{d,e}$ with a Jacobian (our \eqref{eq:det}) and reformulated $\mathrm{PIC}$'s second clause as the existence of a smooth point; it proved the $e=3$ affine statements for $2\le d\le20$ and left all $d$ open. Theorem~\ref{th:pic} and the chart paragraph give these statements for all $d$ and $e$.
+\item \emph{The $e=3$ column} \cite{EPe3} and \emph{the $e=4$ column} \cite{EPe4} proved $\mathcal G_{(d+e)}\subseteq\overline{\mathcal G_{(d,e+1)}}$ for all $d$ with $e=3,4$ by certified computation. These containments also follow from Theorem~\ref{th:pic} with \cite[Thm.~3]{LPS} (and from \cite{Liq} with \cite{Fur}).
+\item \emph{Exact finite rigidity for $R(3)$} \cite{EPr3} proved $R(3,n)$ for $n\le299$; Corollary~\ref{cor:poly} gives $R(m,n)$ for all $m,n$, as does \cite{Liq}.
+\item \emph{LPS structural reductions} \cite{EPstruct} reduced the second clause on the chart $x_e\ne0$ to the first clause plus a fixed-width transversality condition; Theorem~\ref{th:pic}(2),(3) supply rank of every vanishing prefix at every nonzero point.
+\item \emph{Quartic inverse coefficients} \cite{EPquart} proved, for $e=3$ and using external rigidity, that affine intersections in a chart are finite and \'etale with Jacobian and next coefficient units; Theorem~\ref{th:pic} gives the analogous statement for every $e$.
+\item \emph{The bordered Jacobian of binary-form multiplication} \cite{EPborder} computes the differential of multiplication of two polynomials. For two equal-multiplicity groups $A_1,A_2$ in a stage, the numerator of the logarithmic variation $\sum_jt_j\dot A_j\prod_{l\ne j}A_l$ is the differential of multiplication with scaled inputs, whose determinant is $\pm t_1^{n_1}t_2^{n_2}\operatorname{Res}(A_1,A_2)$; this is the local fact behind \eqref{eq:span}, which we prove directly.
+\end{itemize}
+
+\paragraph{The constant-term problem.} Duistermaat and van der Kallen \cite{DvK} proved that some power has nonzero constant term; Sturmfels \cite{Stu} asked for an effective version; Erman, Smith and V\'arilly-Alvarado \cite{ESV} formulated Conjecture~1 and computed the conditional degree, and Liu \cite{Liu} gave a proof of that degree via Bernstein's theorem. Theorem~\ref{th:double} proves Conjecture~1 for a double pole at either end, without genericity, and adds reducedness; Theorems~\ref{th:lbl} and \ref{th:hil} are new refinements in this case. Conjecture~1 with both pole orders at least three remains open.
+
+\section{Scope, limits and checks}\label{sec:limits}
+This section records what is not claimed, the field of definition, and how the finite checks were done.
+
+\paragraph{Fields.} All statements are over $\C$. Polynomial identities, rank statements and counts for fixed integer data transfer to any algebraically closed field of characteristic zero, by embedding the field generated by finitely many relevant coefficients into $\C$. Counts are of geometric points; nothing is claimed about rationality of solutions. In positive characteristic the contact bound fails: $(z+z^p)\circ(z-z^p)=z-z^{p^2}$ (compare \cite[Rem.~4.3]{Liq}).
+
+\paragraph{Not claimed.} The rank theorem does not control arbitrary minors of the Jacobian, or systems in which one equation is replaced by a partial derivative. Nothing is claimed about closures of longer polydegrees, the full Strong Factorial Conjecture, noninteger exponents in the stages, factors with exponential terms, or Conjecture~1 of \cite{ESV} when both pole orders are at least three. For larger poles the analogue of \eqref{eq:iota} involves the product of $m-1$ inverse branches rather than a single map, and the argument of Theorem~\ref{th:period} does not apply. The exact solutions are not described explicitly, and complex conjugation and arithmetic properties of the solution sets are not determined.
+
+\paragraph{How the results were checked.} The proofs are written mathematics and use no computation. They were checked by internal AI-assisted reading, including separate adversarial audits of the rank theorem, the elimination for $\mathrm{PIC}$ and the double-pole section; no external specialist has reviewed them, and no part is machine-verified. The accompanying code (\texttt{code/checks.py}, MIT licence) independently recomputes, with SymPy and Singular over $\Q$: the inverse coefficients by direct series inversion and their agreement with the multinomial definition of \cite{LPS}; the sign identity \eqref{eq:det} for all $(d,e)$ with $d+e\le9$ and $e\le5$; for those pairs and for $(d,e)\in\{(2,6),(3,6),(4,6),(2,7),(5,5),(6,4),(7,3),(8,2),(9,1)\}$ (where $a_{d,e}$ is taken in the Jacobian form \eqref{eq:det}), that $\rad(I_e)$ is maximal, that $V(I_{e-1})\cap\{g_{M,e}=1\}$ has length and reduced length $\binom Me$, and that $a_{d,e}$ and $x_e$ are units there; the composition counts of Theorem~\ref{th:count} for nine degree patterns and four multiplicity patterns; Theorem~\ref{th:mom} for five parameter sets; Theorem~\ref{th:double} for $D=3,\dots,7$; Theorem~\ref{th:lbl} for seven exponent patterns; \eqref{eq:hil} for $D=4,\dots,7$; the combinatorial fixed-point counts of Theorem~\ref{th:hil} for $D\le10$; and the example of Remark~\ref{rem:endpoint}. Figure~\ref{fig:orbits} is produced by \texttt{code/figure.py}. These checks concern finite instances only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\linewidth]{figures/figure1.pdf}
+\caption{The $26=2^5-6$ solutions of Theorem~\ref{th:double} for $D=6$, plotted by their coordinate $x_1$. Rotation $x_i\mapsto\lambda^ix_i$ with $\lambda^6=1$ multiplies $x_1$ by $\lambda$: twenty-four solutions form four free orbits of size six, and the remaining two have $x_1=0$ and form one orbit of size two, fixed by rotations of order three. This matches Theorem~\ref{th:hil}: rotations of order two or six fix nothing and rotations of order three fix $2^{6/3-1}=2$ points.}\label{fig:orbits}
+\end{figure}
+
+\paragraph{Plain-English summary.}
+If several simple polynomial transformations, each leaving one point fixed and not stretching or turning it to first order, are applied one after another, the combined transformation can still agree with doing nothing to a high degree of accuracy near that point. This paper shows that each further degree of agreement is a genuinely new condition: none of the conditions is implied, to first order, by the earlier ones. That makes the possible solutions countable exactly and shows that none of them is a repeated solution in disguise. Two long-standing questions follow: a conjecture of Lewis, Perry and Straub about polynomial transformations of the plane, in full, and a conjecture of Erman, Smith and V\'arilly-Alvarado about powers of Laurent polynomials, in the case of a double pole.
+
+\section*{Statements}
+\textbf{AI use.} This manuscript was prepared with AI assistance and checked internally with AI-assisted adversarial review; it has not been peer reviewed and is not formally verified. \textbf{Licence.} Text CC0-1.0; code MIT. \textbf{Data.} No external data are used.
+
+\begin{thebibliography}{99}\small
+\bibitem{BBCE} K. Banerjee, X. Buff, J. Canela and A. Epstein, Tips of tongues in the double standard family, \emph{Nonlinearity} 34 (2021), 8174--8191. \doi{10.1088/1361-6544/ac2d80}. Numbering from arXiv:1903.01795.
+\bibitem{BE} X. Buff and A. Epstein, A parabolic Pommerenke--Levin--Yoccoz inequality, \emph{Fundamenta Mathematicae} 172 (2002), 249--289. \doi{10.4064/fm172-3-3}.
+\bibitem{DvK} J. J. Duistermaat and W. van der Kallen, Constant terms in powers of a Laurent polynomial, \emph{Indagationes Mathematicae} 9 (1998), 221--231. \doi{10.1016/S0019-3577(98)80020-7}.
+\bibitem{EvdE} E. Edo and A. van den Essen, The Strong Factorial Conjecture, \emph{Journal of Algebra} 397 (2014), 443--456. \doi{10.1016/j.jalgebra.2013.09.011}.
+\bibitem{Eis} D. Eisenbud, \emph{Commutative Algebra with a View Toward Algebraic Geometry}, Graduate Texts in Mathematics 150, Springer, 1995. \doi{10.1007/978-1-4612-5350-1}.
+\bibitem{Eps} A. L. Epstein, Infinitesimal Thurston rigidity and the Fatou--Shishikura inequality, preprint, 1999. \href{https://arxiv.org/abs/math/9902158}{arXiv:math/9902158}.
+\bibitem{ESV} D. Erman, G. G. Smith and A. V\'arilly-Alvarado, Laurent polynomials and Eulerian numbers, \emph{Journal of Combinatorial Theory, Series A} 118 (2011), 396--402. \doi{10.1016/j.jcta.2010.02.006}. Numbering from arXiv:0908.2609v2.
+\bibitem{Fur} J.-P. Furter, Polynomial composition rigidity and plane polynomial automorphisms, \emph{Journal of the London Mathematical Society} 91 (2015), 180--202. \doi{10.1112/jlms/jdu064}.
+\bibitem{LP} T. Lam and A. Postnikov, Alcoved polytopes, I, \emph{Discrete \& Computational Geometry} 38 (2007), 453--478. \doi{10.1007/s00454-006-1294-3}.
+\bibitem{LPS} D. Lewis, K. Perry and A. Straub, An algorithmic approach to the Polydegree Conjecture for plane polynomial automorphisms, \emph{Journal of Pure and Applied Algebra} 223 (2019), 5346--5359. \doi{10.1016/j.jpaa.2019.04.002}. Numbering from arXiv:1809.09681v1.
+\bibitem{Liq} liqsweep, Polynomial composition rigidity via critical values, preprint (manuscript dated September 2026, posted 29 November 2026), Hexagon 2611.01318v1. \url{https://hexagonmath.org/pdf/2611.01318v1}.
+\bibitem{Liu} R. I. Liu, Laurent polynomials, Eulerian numbers, and Bernstein's theorem, preprint, 2013. \href{https://arxiv.org/abs/1309.3354}{arXiv:1309.3354}.
+\bibitem{RSW} V. Reiner, D. Stanton and D. White, The cyclic sieving phenomenon, \emph{Journal of Combinatorial Theory, Series A} 108 (2004), 17--50. \doi{10.1016/j.jcta.2004.04.009}.
+\bibitem{Stu} B. Sturmfels, \emph{Solving Systems of Polynomial Equations}, CBMS Regional Conference Series in Mathematics 97, American Mathematical Society, 2002. \doi{10.1090/cbms/097}. Web draft: \url{https://math.berkeley.edu/~bernd/cbms.pdf}.
+\bibitem{VV} P. Valabrega and G. Valla, Form rings and regular sequences, \emph{Nagoya Mathematical Journal} 72 (1978), 93--101. \doi{10.1017/S0027763000018225}.
+\bibitem{EPborder} Anonymous, The Bordered Jacobian of Binary-Form Multiplication, Evidence Press, 8 August 2026. \doi{10.5281/zenodo.21855302}.
+\bibitem{EPsmooth} Anonymous, Smooth-Point Certificates for Polydegree Containments: A Jacobian Interpretation of the Lewis--Perry--Straub Determinant, Evidence Press, 9 August 2026. \doi{10.5281/zenodo.21864574}.
+\bibitem{EPe3} Anonymous, A Jacobian smooth-point criterion and the full $e=3$ column of the Polydegree Conjecture, Evidence Press, 12 August 2026. \doi{10.5281/zenodo.21909085}.
+\bibitem{EPr3} Anonymous, Exact finite rigidity for Furter's $R(3)$: all windows through $n=299$, Evidence Press, 14 August 2026. \doi{10.5281/zenodo.21939362}.
+\bibitem{EPe4} Anonymous, Effective Fourier certificates for the full $e=4$ Polydegree column, Evidence Press, 23 August 2026. \doi{10.5281/zenodo.22072044}.
+\bibitem{EPstruct} Anonymous, LPS structural reductions: duality, quartic obstruction, and $p$-adic certificates, Evidence Press, 25 August 2026. \doi{10.5281/zenodo.22100350}.
+\bibitem{EPquart} Anonymous, Strict interlacing and exact intersections for quartic inverse coefficients, Evidence Press, 12 September 2026. \doi{10.5281/zenodo.22727740}.
+\end{thebibliography}
+\end{document}

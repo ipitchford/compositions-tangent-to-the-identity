@@ -1,0 +1,163 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 11 December 2026 for 0.1.0-candidate from the source checks made during revision (primary sources read: Lewis-Perry-Straub arXiv:1809.09681v1, Erman-Smith-Varilly-Alvarado arXiv:0908.2609v2, the liqsweep preprint Hexagon 2611.01318v1, the web draft of Sturmfels's CBMS notes), the Evidence Press feed, the bibliography in manuscript.tex, REVIEW.md and the paper. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Rank theorem: vanishing initial coefficient rows of a non-identity composite have independent differentials in factor coefficients and in distinct roots; contact bound",
+   "unit": "proof",
+   "paperLocation": "Theorem 6, Corollary 7",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Crossref bibliographic records and the Evidence Press feed (371 items)",
+     "query": "Polydegree Ideal Conjecture; Lewis Perry Straub polydegree; polynomial composition rigidity Furter; Laurent polynomial constant terms Eulerian numbers; earlier Evidence Press releases on the Polydegree Conjecture"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv and Hexagon preprint listings",
+     "query": "polydegree conjecture; composition rigidity critical values (liqsweep 2611.01318v1); Laurent polynomials Eulerian numbers (Erman-Smith-Varilly-Alvarado 0908.2609, Liu 1309.3354)"
+    }
+   ],
+   "closestPriorWork": "liqsweep 2026 (rigidity R(m,n), finite flat degree, generic reducedness, by critical values); Furter 2015",
+   "verdict": "partially-known-cited",
+   "verdictNote": "rigidity is liqsweep's and credited; transversality on all vanishing prefixes in the factor parameters is the contribution; no priority claim"
+  },
+  {
+   "claim": "Both clauses of PIC(d,e) for all d >= 2, e >= 1 with binom(d+e-1,e) simple points; LPS Theorem 5 unconditional",
+   "unit": "statement",
+   "paperLocation": "Theorem 12, Corollary 13",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Crossref bibliographic records and the Evidence Press feed (371 items)",
+     "query": "Polydegree Ideal Conjecture; Lewis Perry Straub polydegree; polynomial composition rigidity Furter; Laurent polynomial constant terms Eulerian numbers; earlier Evidence Press releases on the Polydegree Conjecture"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv and Hexagon preprint listings",
+     "query": "polydegree conjecture; composition rigidity critical values (liqsweep 2611.01318v1); Laurent polynomials Eulerian numbers (Erman-Smith-Varilly-Alvarado 0908.2609, Liu 1309.3354)"
+    }
+   ],
+   "closestPriorWork": "Lewis, Perry and Straub 2019 (conjecture, cases by computation); liqsweep 2026 (first clause); Evidence Press releases on e = 3 and e = 4 columns (finite and column-wise)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "first clause follows from liqsweep and is credited; no proof of the second clause for all d, e found; no priority claim"
+  },
+  {
+   "claim": "Conjecture 1 of Erman, Smith and Varilly-Alvarado for a double pole at either end; 2^(D-1) - D reduced points; labelled count; Hilbert series and rotation action",
+   "unit": "statement",
+   "paperLocation": "Theorems 16-22",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Crossref bibliographic records and the Evidence Press feed (371 items)",
+     "query": "Polydegree Ideal Conjecture; Lewis Perry Straub polydegree; polynomial composition rigidity Furter; Laurent polynomial constant terms Eulerian numbers; earlier Evidence Press releases on the Polydegree Conjecture"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv and Hexagon preprint listings",
+     "query": "polydegree conjecture; composition rigidity critical values (liqsweep 2611.01318v1); Laurent polynomials Eulerian numbers (Erman-Smith-Varilly-Alvarado 0908.2609, Liu 1309.3354)"
+    }
+   ],
+   "closestPriorWork": "Erman, Smith and Varilly-Alvarado 2011 (conditional degree); Liu 2013 (degree via Bernstein); Duistermaat and van der Kallen 1998",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "search of limited scope, not proof of novelty; general case open"
+  },
+  {
+   "claim": "Quadratic-differential mass-deficit argument adapted to factor parameters (Lemmas 2-4)",
+   "unit": "method",
+   "paperLocation": "Sections 3-4",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv and Crossref",
+     "query": "quadratic differential transversality Thurston rigidity Epstein; push-forward quadratic differential contraction parameter space"
+    }
+   ],
+   "closestPriorWork": "Thurston; Epstein 1999 (infinitesimal Thurston rigidity); Buff and Epstein 2002; Banerjee, Buff, Canela and Epstein 2021",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the method is credited to Thurston and Epstein; the paper states it has not determined whether a general deformation theorem implies the rank theorem"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Lewis, Perry and Straub (2019), An algorithmic approach to the Polydegree Conjecture for plane polynomial automorphisms, J. Pure Appl. Algebra 223",
+   "usedFor": "statement of PIC(d,e), definitions of g_{n,e}, alpha_{i,j,e}, a_{d,e}; hypotheses of Theorem 5",
+   "readWhat": "Section 1.1 and Theorem 5 (arXiv:1809.09681v1)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jpaa.2019.04.002",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Erman, Smith and Varilly-Alvarado (2011), Laurent polynomials and Eulerian numbers, J. Combin. Theory Ser. A 118",
+   "usedFor": "Conjecture 1, Theorem 2, circular-permutation remark",
+   "readWhat": "complete article (arXiv:0908.2609v2)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jcta.2010.02.006",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "liqsweep (2026), Polynomial composition rigidity via critical values, Hexagon 2611.01318v1",
+   "usedFor": "what was already proved: rigidity, flat degree, generic reducedness, length-two closures, a = 1 Strong Factorial Conjecture",
+   "readWhat": "complete preprint",
+   "evidenceLocator": "https://hexagonmath.org/pdf/2611.01318v1",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Sturmfels (2002), Solving Systems of Polynomial Equations, CBMS 97",
+   "usedFor": "Problem 2.11 and its endpoint (Remark 20)",
+   "readWhat": "Section 2.5 of the web draft",
+   "evidenceLocator": "https://math.berkeley.edu/~bernd/cbms.pdf",
+   "date": "2026-12-11"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Conjecture 1 of Erman, Smith and Varilly-Alvarado with both pole orders at least three",
+   "closingQuestion": "Does the period-two method extend to higher pole orders?",
+   "triedOrSearched": "period-two theorem covers pole order two only",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "needs a new idea; stated in Section 11"
+  },
+  {
+   "limitation": "Closures of longer polydegrees",
+   "closingQuestion": "Do the transversality results settle closures beyond length two plus one?",
+   "triedOrSearched": "not attempted beyond Corollary 13",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in Section 11"
+  },
+  {
+   "limitation": "Explicit permutation-indexed basis (ESV Section 4.2)",
+   "closingQuestion": "Is there an explicit basis of the quotient indexed by permutations?",
+   "triedOrSearched": "Hilbert series and rotation action computed (Theorem 22)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "claim withdrawn during review; stated as open"
+  },
+  {
+   "limitation": "Full Strong Factorial Conjecture; noninteger exponents; positive characteristic",
+   "closingQuestion": "Do the methods reach these settings?",
+   "triedOrSearched": "positive characteristic: contact bound fails (example in Section 11)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "outside the method; stated in Section 11"
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (five-role review, proof audits, lead)",
+  "date": "2026-12-11",
+  "proposals": [
+   "state the second clause of PIC for all d, e",
+   "Hilbert series and rotation action for the double pole",
+   "labelled multiplicity counts"
+  ],
+  "actions": [
+   "Theorem 12 proved",
+   "Theorem 22 proved with a two-sided annihilator argument",
+   "Theorem 21 proved"
+  ]
+ }
+}
